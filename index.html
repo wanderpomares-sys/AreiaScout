@@ -221,6 +221,46 @@ nav button.on{color:var(--sea)}nav button.on .ib{background:color-mix(in srgb,va
 .hh .ct .btn.gold,.hh:not(.p-noite) .ct .btn.gold{background:var(--gold);color:#2B2000}
 .hh:not(.p-noite) .ct .btn.tvb{background:rgba(255,255,255,.18)}
 .hh .hs{pointer-events:none}
+
+/* ===== v4: cabeçalhos por tela (pastel + relevo 3D) e cards coloridos ===== */
+.hero{--hc:#5B8CFF;--hc2:#FFC21A;color:var(--ink);background:linear-gradient(150deg,color-mix(in srgb,var(--hc) 34%,var(--card)) 0%,color-mix(in srgb,var(--hc) 14%,var(--card)) 70%,color-mix(in srgb,var(--hc2) 18%,var(--card)) 130%);box-shadow:0 10px 28px color-mix(in srgb,var(--hc) 22%,transparent),inset 0 -2px 0 rgba(255,255,255,.55)}
+.hero::before{right:-34px;top:-46px;width:176px;height:176px;border-radius:50%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 24%),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--hc) 55%,#fff),var(--hc));box-shadow:inset -16px -20px 34px rgba(0,0,0,.14),0 20px 34px color-mix(in srgb,var(--hc) 30%,transparent);opacity:.9}
+.hero::after{content:"";position:absolute;right:92px;bottom:-26px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 26%),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--hc2) 60%,#fff),var(--hc2));box-shadow:inset -8px -10px 18px rgba(0,0,0,.12),0 12px 20px color-mix(in srgb,var(--hc2) 30%,transparent);opacity:.85;pointer-events:none}
+.hero .sub{opacity:.72;color:var(--ink)}
+.hero .hrow{display:flex;align-items:center;gap:12px;min-width:0}
+.hero .hi{width:46px;height:46px;border-radius:15px;flex:none;display:grid;place-items:center;color:color-mix(in srgb,var(--hc) 80%,#000);background:linear-gradient(150deg,#fff,color-mix(in srgb,var(--hc) 26%,#fff));box-shadow:inset 0 2px 0 #fff,inset 0 -4px 8px color-mix(in srgb,var(--hc) 30%,transparent),0 8px 14px color-mix(in srgb,var(--hc) 30%,transparent)}
+.hero .btn.lt{background:var(--card);color:var(--ink);box-shadow:0 4px 10px color-mix(in srgb,var(--hc) 25%,transparent),inset 0 1px 0 #fff}
+.hero .mut,.hero .dt{color:var(--ink);opacity:.7}
+.hero .tag{background:color-mix(in srgb,var(--hc) 20%,var(--card));color:var(--ink)}
+.hero[data-t=scout]{--hc:#6C98FF;--hc2:#FFC21A}
+.hero[data-t=torneios]{--hc:#F5B93A;--hc2:#FF9D7A}
+.hero[data-t=eventos]{--hc:#FF8E86;--hc2:#FFCB6B}
+.hero[data-t=caixa]{--hc:#4FC79A;--hc2:#8EC5FF}
+.hero[data-t=mais]{--hc:#A58BF5;--hc2:#FF9FC4}
+.hero[data-t=duplas]{--hc:#5FB4F5;--hc2:#7BE0C3}
+.hero[data-t=apostas]{--hc:#FF8E86;--hc2:#FFC21A}
+.hero[data-t=rei]{--hc:#F5B93A;--hc2:#FF9FC4}
+.hero[data-t=ag]{--hc:#4FC79A;--hc2:#FFD27A}
+.hero[data-t=msg]{--hc:#B79BFF;--hc2:#7BC8FF}
+.hero[data-t=eq]{--hc:#7C9BB8;--hc2:#8FE0C9}
+.hero[data-t=carreira]{--hc:#7F8CFF;--hc2:#FF9FC4}
+.hero.mh .av{box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -5px 10px rgba(180,90,0,.25),0 10px 18px rgba(255,160,26,.35)}
+.hero.mh h1,.hero.mh .sub{color:var(--ink)}
+/* cards coloridos: início e Mais */
+.qa button,.mt{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 17%,var(--card)),color-mix(in srgb,var(--c) 6%,var(--card)));box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.7)}
+.qa .ci,.mt .ci{color:color-mix(in srgb,var(--c) 85%,#000);background:linear-gradient(150deg,#fff,color-mix(in srgb,var(--c) 30%,#fff));box-shadow:inset 0 2px 0 #fff,inset 0 -4px 8px color-mix(in srgb,var(--c) 28%,transparent),0 8px 14px color-mix(in srgb,var(--c) 26%,transparent)}
+.qa button:active,.mt:active{transform:translateY(2px) scale(.98)}
+.hl div:nth-child(1){--c:#F5B93A}.hl div:nth-child(2){--c:#4FC79A}.hl div:nth-child(3){--c:#FF8E86}
+.hl div,.tiles .tile{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c,#6C98FF) 24%,var(--card)),color-mix(in srgb,var(--c,#6C98FF) 8%,var(--card)));box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.7)}
+.hl div::after,.tiles .tile::after{content:"";position:absolute;right:-14px;top:-14px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 30%),color-mix(in srgb,var(--c,#6C98FF) 40%,#fff);opacity:.55;box-shadow:inset -4px -5px 9px rgba(0,0,0,.08)}
+.tiles .tile:nth-child(3n+1){--c:#6C98FF}.tiles .tile:nth-child(3n+2){--c:#4FC79A}.tiles .tile:nth-child(3n){--c:#F5B93A}
+.tiles.t2 .tile:nth-child(2n+1){--c:#A58BF5}.tiles.t2 .tile:nth-child(2n){--c:#FF8E86}
+.hl small,.hl em,.tile span{color:var(--ink);opacity:.68}
+.hero::before{right:-26px;top:-40px;width:124px;height:124px}
+.hero::after{right:70px;bottom:-22px;width:52px;height:52px;opacity:.8}
+.hero .sub{padding-right:70px}
+.hero .pill{background:color-mix(in srgb,var(--hc) 22%,var(--card));color:var(--ink);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.hero.mh>div{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -306,7 +346,9 @@ function render(){
 function rerender(){if($('#modal').innerHTML)return;render();if(U.tv)drawTV()}
 const chips=(arr,key,cur,extra)=>arr.map(([k,n])=>`<button class="chip ${cur===k?'on':''}" onclick="U['${key}']='${k}';${extra||''}render()">${n}</button>`).join(' ');
 const seg=(arr,key,cur)=>`<div class="seg" role="tablist">${arr.map(([k,n])=>`<button role="tab" aria-selected="${cur===k}" class="${cur===k?'on':''}" onclick="U['${key}']='${k}';render()">${n}</button>`).join('')}</div>`;
-const hero=(t,sub,right)=>`<div class="hero"><div class="row sp"><h1>${t}</h1>${right||''}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>`;
+const HT={scout:['chart','scout'],torneios:['trophy','torneios'],eventos:['party','eventos'],caixa:['wallet','caixa'],mais:['grid','mais'],duplas:['users'],apostas:['ticket'],rei:['crown'],ag:['cal'],msg:['chat'],eq:['gear'],carreira:['chart']};
+const heroT=()=>(U.tab==='mais'&&U.sub&&HT[U.sub])?U.sub:(HT[U.tab]?U.tab:'scout');
+const hero=(t,sub,right)=>{const k=heroT(),ico=HT[k][0];return`<div class="hero" data-t="${k}"><div class="row sp"><div class="hrow"><span class="hi">${ic(ico,24)}</span><h1>${t}</h1></div>${right||''}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>`}
 const backBtn=(code,label)=>`<button class="btn sec sm" style="margin:0 0 8px" onclick="${code}">${ic('back',16)}${label||'Voltar'}</button>`;
 
 /* ---------- sincronização (db da página) ---------- */
@@ -1076,7 +1118,7 @@ function vMais0(){
   const nome=S.eq.arena||'Areia Scout',ini=(nome.trim()[0]||'A').toUpperCase(),papel={dono:'Organizador',tecnico:'Técnico',jogador:'Jogador'}[ROLE]||'Organizador';
   const prox=S.ag.length+S.torneios.filter(t=>t.data>=today()).length+S.eventos.filter(e=>e.data>=today()).length;
   const T=(k,i,n,d,c)=>`<button class="mt" style="--c:${c}" onclick="U.sub='${k}';render()"><span class="ci">${ic(i,24)}</span><b>${n}</b><span class="sb">${d}</span></button>`;
-  return`<div class="hero mh"><div class="av">${esc(ini)}</div><div class="grow" style="flex:1;min-width:0"><h1>${esc(nome)}</h1><div class="sub">${S.eq.tec?'Téc. '+esc(S.eq.tec):'Sem técnico definido'}${S.eq.aux?' · Aux. '+esc(S.eq.aux):''}</div><div class="row wrap" style="margin-top:10px"><span class="pill">${papel}</span><span class="pill">${syncLabel()}</span></div></div></div>
+  return`<div class="hero mh" data-t="mais"><div class="av">${esc(ini)}</div><div class="grow" style="flex:1;min-width:0"><h1>${esc(nome)}</h1><div class="sub">${S.eq.tec?'Téc. '+esc(S.eq.tec):'Sem técnico definido'}${S.eq.aux?' · Aux. '+esc(S.eq.aux):''}</div><div class="row wrap" style="margin-top:10px"><span class="pill">${papel}</span><span class="pill">${syncLabel()}</span></div></div></div>
   <button class="tvf" onclick="tvHelp()"><div class="tvt2"><b>Placar na TV</b><span>Jogo ao vivo, tabela, resultados e apostas</span><i class="go">${ic('tv',16)}Abrir</i></div><div class="mock"><div class="mp"><small>NÓS</small>21</div><div class="mp b"><small>ELES</small>17</div></div></button>
   <h2>Jogar</h2><div class="mg">${T('apostas','ticket','Apostas','Fichas, sem dinheiro · '+S.ap.bettors.length+' no jogo','#D63F2F')}${T('rei','crown','Rei da quadra',S.rei.court.length?S.rei.queue.length+' na fila':'Quem ganha, fica','#B7791F')}</div>
   <h2>Estatísticas</h2><div class="mg">${T('carreira','chart','Carreira','Números por jogador, ano a ano','#1F4BFF')}</div>
