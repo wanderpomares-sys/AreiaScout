@@ -14,9 +14,9 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Areia Scout"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Areia Scout – Scout de vôlei de areia">
 <meta property="og:description" content="Estatísticas de jogo e treino, placar na TV, torneios e eventos para a sua dupla. Instale grátis.">
-<meta property="og:url" content="https://areiascout.com.br/">
-<meta property="og:image" content="https://areiascout.com.br/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Jogador de vôlei de areia bloqueando na rede ao pôr do sol, com o nome Areia Scout">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Areia Scout – Scout de vôlei de areia"><meta name="twitter:description" content="Estatísticas de jogo e treino, placar na TV e torneios para a sua dupla."><meta name="twitter:image" content="https://areiascout.com.br/og.jpg">
+<meta property="og:url" content="https://wanderpomares-sys.github.io/AreiaScout/">
+<meta property="og:image" content="https://wanderpomares-sys.github.io/AreiaScout/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Jogador de vôlei de areia bloqueando na rede ao pôr do sol, com o nome Areia Scout">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Areia Scout – Scout de vôlei de areia"><meta name="twitter:description" content="Estatísticas de jogo e treino, placar na TV e torneios para a sua dupla."><meta name="twitter:image" content="https://wanderpomares-sys.github.io/AreiaScout/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1170,7 +1170,7 @@ function vMais0(){
   <h2>Jogar</h2><div class="mg">${T('apostas','ticket','Apostas','Fichas, sem dinheiro · '+S.ap.bettors.length+' no jogo','#D63F2F')}${T('rei','crown','Rei da quadra',S.rei.court.length?S.rei.queue.length+' na fila':'Quem ganha, fica','#B7791F')}</div>
   ${ROLE==='torcedor'?'':`<h2>Estatísticas</h2><div class="mg">${T('carreira','chart','Carreira','Números por jogador, ano a ano','#1F4BFF')}</div>`}
   <h2>Gestão</h2><div class="mg">${T('duplas','users','Duplas',S.duplas.length+(S.duplas.length===1?' cadastrada':' cadastradas'),'#1F4BFF')}${T('ag','cal','Agenda',prox?prox+' à frente':'Nada marcado','#0E8F5E')}${T('msg','chat','Mensagens','Textos prontos para WhatsApp','#7A4FD6')}${T('eq','gear','Equipe e dados','Perfil, backup e sincronização','#5B6785')}</div>
-  <h2>Ajuda</h2><div class="mg">${T('manual','book','Manual','Como usar cada função','#0E8F5E')}${standalone()?'':`<button class="mt" style="--c:#6C98FF" onclick="instalar()"><span class="ci">${ic('dl',24)}</span><b>Instalar app</b><span class="sb">Ícone na tela do celular</span></button>`}</div>`}
+  <h2>Ajuda</h2><div class="mg">${T('manual','book','Manual','Como usar cada função','#0E8F5E')}${standalone()?'':`<button class="mt" style="--c:#6C98FF" onclick="instalar()"><span class="ci">${ic('dl',24)}</span><b>Instalar app</b><span class="sb">Ícone na tela do celular</span></button>`}</div>${supCard()}`}
 function vApGlobal(){
   const A=S.ap;settleAll();
   return backBtn("U.sub=null;render()",'Mais')+hero('Apostas com fichas','Brincadeira da galera, sem dinheiro')+
@@ -1261,6 +1261,8 @@ setTimeout(()=>{try{if(!ROLE_SET)return;if(standalone()||embutido()||!/^https?:/
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&!embutido())navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* ===== manual ===== */
+const SUP='suporte.areiascout@gmail.com';
+const supCard=()=>`<div class="card" style="margin-top:14px"><h3>Precisa de ajuda?</h3><div class="mut sm" style="margin:4px 0 10px">Dúvida, problema ou sugestão? Escreva para o suporte.</div><a class="btn full" style="text-decoration:none;text-align:center" href="mailto:${SUP}?subject=Areia%20Scout%20-%20Suporte">${ic('chat',18)} ${SUP}</a></div>`;
 const MAN=[
 ['#1F4BFF','users','Cadastrar as duplas','Primeiro passo de tudo',`<ol><li>Abra <b>Mais › Duplas</b>.</li><li>Digite o nome do jogador 1 e do jogador 2 e toque em adicionar.</li><li>O nome da dupla é opcional. Se ficar em branco, aparece “Ana / Bia”.</li></ol><div class="dica">As duplas cadastradas aparecem na hora de começar um jogo, montar um torneio ou usar o Rei da quadra.</div>`],
 ['#6C98FF','ball','Começar um jogo ou treino','Início › Novo jogo ou treino',`<ol><li>Toque em <b>Novo jogo ou treino</b> na tela inicial.</li><li>Escolha <b>Jogo</b> ou <b>Treino</b> e a sua dupla.</li><li>No jogo, informe os adversários, o formato (melhor de 3, set único até 21 ou até 15), quem saca primeiro e em que lado começa.</li><li>No treino, você pode definir uma meta, como 30 saques.</li><li>Se o jogo faz parte de um evento, escreva o nome dele para filtrar depois.</li></ol>`],
@@ -1285,7 +1287,7 @@ const MAN=[
 function vManual(){
   return backBtn("U.sub=null;render()",'Mais')+hero('Manual','Aprenda a usar o app em poucos minutos')+
   `<h2>Comece em 3 passos</h2><div class="card"><div class="stp" style="margin-top:0"><i>1</i><div><b>Cadastre a dupla</b><div class="mut sm">Mais › Duplas</div></div></div><div class="stp"><i>2</i><div><b>Toque em Novo jogo ou treino</b><div class="mut sm">Na tela inicial</div></div></div><div class="stp" style="margin-bottom:0"><i>3</i><div><b>Registre os lances</b><div class="mut sm">Ao salvar, as estatísticas aparecem sozinhas</div></div></div></div>
-  <h2>Cada função, passo a passo</h2><div class="man">${MAN.map(m=>`<details style="--c:${m[0]}"><summary><span class="ci">${ic(m[1],20)}</span><span>${m[2]}<small>${m[3]}</small></span></summary><div class="bd">${m[4]}</div></details>`).join('')}</div>`}
+  <h2>Cada função, passo a passo</h2><div class="man">${MAN.map(m=>`<details style="--c:${m[0]}"><summary><span class="ci">${ic(m[1],20)}</span><span>${m[2]}<small>${m[3]}</small></span></summary><div class="bd">${m[4]}</div></details>`).join('')}</div>${supCard()}`}
 
 /* ===== perfis ===== */
 const ROLES={
