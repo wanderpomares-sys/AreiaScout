@@ -298,6 +298,15 @@ nav button:active .ib{transform:scale(.92)}
 .man .bd ol{margin:6px 0;padding-left:20px}.man .bd li{margin:5px 0}
 .man .dica{margin-top:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--gold) 22%,var(--card));font-size:13.5px}
 .hero[data-t=manual]{--hc:#4FC79A;--hc2:#6C98FF}
+/* ===== escolha de perfil ===== */
+.pov{position:fixed;inset:0;z-index:60;overflow:auto;background:linear-gradient(160deg,color-mix(in srgb,#6C98FF 22%,var(--bg)),color-mix(in srgb,#FF8E86 14%,var(--bg)) 60%,color-mix(in srgb,#F5B93A 18%,var(--bg)))}
+.pin{max-width:520px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 18px 30px}
+.pin h1{font:800 30px/1.05 var(--fd);letter-spacing:-.02em;margin:16px 0 6px}
+.pc{width:100%;border:0;text-align:left;cursor:pointer;display:flex;gap:14px;align-items:center;margin:12px 0 0;padding:14px;border-radius:22px;font-family:var(--fb);color:var(--ink);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,var(--card)),color-mix(in srgb,var(--c) 7%,var(--card)));box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.7)}
+.pc.on{outline:3px solid var(--c)}.pc:active{transform:scale(.98)}
+.pc .ci{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;flex:none;color:color-mix(in srgb,var(--c) 85%,#000);background:linear-gradient(150deg,#fff,color-mix(in srgb,var(--c) 34%,#fff));box-shadow:inset 0 2px 0 #fff,inset 0 -4px 8px color-mix(in srgb,var(--c) 30%,transparent),0 8px 14px color-mix(in srgb,var(--c) 28%,transparent)}
+.pc b{font:800 18px var(--fd);display:block}.pc small{display:block;font-size:13.5px;margin-top:2px;opacity:.85}.pc em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.3}
+.hero button.pill{border:0;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--hc) 24%,var(--card));color:var(--ink);font:700 13px var(--fb);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
 </style>
 </head>
 <body>
@@ -339,8 +348,8 @@ const DEF=()=>({duplas:[],sessions:[],torneios:[],tid:null,eventos:[],cx:{time:[
 let S;try{S=Object.assign(DEF(),JSON.parse(localStorage.getItem('areia_v1')||'{}'))}catch(e){S=DEF()}
 const U={tab:'scout',sub:null,live:null,pl:'a',lm:'scout',filt:'todos',per:'all',dp:'',evf:'',who:'n',mf:{ac:'at',pl:'',heat:false},map:false,
   tview:null,tsec:'jogos',eview:null,esec:'conv',cview:null,cm:'all',sel:{t:null,r:null},tf:{tipo:'grupos',fmt:'md3',ng:'1',turnos:'1',shuf:false},tv:0,tvAuto:0};
-let ROLE='dono';try{ROLE=localStorage.getItem('areia_role')||'dono'}catch(e){}
-const can=k=>ROLE==='dono'||(ROLE==='tecnico'&&(k==='scout'||k==='edit'));
+let ROLE='dono',ROLE_SET=false;try{const r=localStorage.getItem('areia_role');if(r){ROLE=r;ROLE_SET=true}}catch(e){}
+const can=k=>ROLE==='dono'||(ROLE==='tecnico'&&(k==='scout'||k==='edit'))||(ROLE==='jogador'&&k==='scout');
 function norm(){
   S.torneios=S.torneios||[];S.eventos=S.eventos||[];S.cx=Object.assign({time:[],arena:[],mensV:0,mens:{}},S.cx||{});S.ap=S.ap||{bettors:[],bets:[]};S.eq=Object.assign({tec:'',aux:'',arena:''},S.eq||{});
   if(S.T){const t=S.T;t.id=t.id||uid();t.tipo=t.tipo||'grupos';t.fmt=t.fmt||'set21';t.fin=t.fin||S.fin||{taxa:0,pagos:{},desp:[]};S.torneios.push(t);S.tid=t.id;delete S.T}
@@ -371,7 +380,7 @@ function copy(txt){try{navigator.clipboard.writeText(txt).then(()=>toast('Copiad
 function cpFb(txt){modal('Copie o texto',`<textarea id="cp" rows="10">${esc(txt)}</textarea>`);const e=$('#cp');e.focus();e.select()}
 function showMsg(t,title){modal(title||'Mensagem',`<textarea id="m_t" rows="11" oninput="$('#m_w').href='https://wa.me/?text='+encodeURIComponent(this.value)">${esc(t)}</textarea><div class="row" style="margin-top:10px"><button class="btn" style="flex:1" onclick="copy(v('m_t'))">Copiar</button><a id="m_w" class="btn sec" style="flex:1;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">WhatsApp</a></div>`)}
 const NAVI=[['scout','home','Início'],['torneios','trophy','Torneios'],['eventos','party','Eventos'],['caixa','wallet','Caixa'],['mais','grid','Mais']];
-function buildNav(){$('#nav').innerHTML=NAVI.filter(n=>n[0]!=='caixa'||can('fin')).map(([k,i,n])=>`<button data-t="${k}" onclick="go('${k}')" aria-label="${n}"><span class="ib">${ic(i,22)}</span>${n}</button>`).join('')}
+function buildNav(){$('#nav').innerHTML=NAVI.filter(n=>(n[0]!=='caixa'||can('fin'))&&(n[0]!=='scout'||ROLE!=='torcedor')).map(([k,i,n])=>`<button data-t="${k}" onclick="go('${k}')" aria-label="${n}"><span class="ib">${ic(i,22)}</span>${n}</button>`).join('')}
 function go(t){U.tab=t;U.sub=null;U.tview=null;U.eview=null;U.cview=null;render();scrollTo(0,0)}
 function render(){
   const y=scrollY;
@@ -1153,13 +1162,13 @@ function vMais(){
   if(U.sub)return({manual:vManual,carreira:vCarreira,duplas:vDuplas,apostas:vApGlobal,rei:vRei,ag:vAg,msg:vMsgHub,eq:vEq}[U.sub]||vMais0)();
   return vMais0().replace('<button class="tvf"',instCard()+'<button class="tvf"')}
 function vMais0(){
-  const nome=S.eq.arena||'Areia Scout',ini=(nome.trim()[0]||'A').toUpperCase(),papel={dono:'Organizador',tecnico:'Técnico',jogador:'Jogador'}[ROLE]||'Organizador';
+  const nome=S.eq.arena||'Areia Scout',ini=(nome.trim()[0]||'A').toUpperCase(),papel=(ROLES[ROLE]||ROLES.dono).n;
   const prox=S.ag.length+S.torneios.filter(t=>t.data>=today()).length+S.eventos.filter(e=>e.data>=today()).length;
   const T=(k,i,n,d,c)=>`<button class="mt" style="--c:${c}" onclick="U.sub='${k}';render()"><span class="ci">${ic(i,24)}</span><b>${n}</b><span class="sb">${d}</span></button>`;
-  return`<div class="hero mh" data-t="mais"><div class="av">${esc(ini)}</div><div class="grow" style="flex:1;min-width:0"><h1>${esc(nome)}</h1><div class="sub">${S.eq.tec?'Téc. '+esc(S.eq.tec):'Sem técnico definido'}${S.eq.aux?' · Aux. '+esc(S.eq.aux):''}</div><div class="row wrap" style="margin-top:10px"><span class="pill">${papel}</span><span class="pill">${syncLabel()}</span></div></div></div>
+  return`<div class="hero mh" data-t="mais"><div class="av">${esc(ini)}</div><div class="grow" style="flex:1;min-width:0"><h1>${esc(nome)}</h1><div class="sub">${S.eq.tec?'Téc. '+esc(S.eq.tec):'Sem técnico definido'}${S.eq.aux?' · Aux. '+esc(S.eq.aux):''}</div><div class="row wrap" style="margin-top:10px"><button class="pill" style="cursor:pointer;font:inherit" onclick="perfilPicker()" aria-label="Trocar perfil">${papel} ▾</button><span class="pill">${syncLabel()}</span></div></div></div>
   <button class="tvf" onclick="tvHelp()"><div class="tvt2"><b>Placar na TV</b><span>Jogo ao vivo, tabela, resultados e apostas</span><i class="go">${ic('tv',16)}Abrir</i></div><div class="mock"><div class="mp"><small>NÓS</small>21</div><div class="mp b"><small>ELES</small>17</div></div></button>
   <h2>Jogar</h2><div class="mg">${T('apostas','ticket','Apostas','Fichas, sem dinheiro · '+S.ap.bettors.length+' no jogo','#D63F2F')}${T('rei','crown','Rei da quadra',S.rei.court.length?S.rei.queue.length+' na fila':'Quem ganha, fica','#B7791F')}</div>
-  <h2>Estatísticas</h2><div class="mg">${T('carreira','chart','Carreira','Números por jogador, ano a ano','#1F4BFF')}</div>
+  ${ROLE==='torcedor'?'':`<h2>Estatísticas</h2><div class="mg">${T('carreira','chart','Carreira','Números por jogador, ano a ano','#1F4BFF')}</div>`}
   <h2>Gestão</h2><div class="mg">${T('duplas','users','Duplas',S.duplas.length+(S.duplas.length===1?' cadastrada':' cadastradas'),'#1F4BFF')}${T('ag','cal','Agenda',prox?prox+' à frente':'Nada marcado','#0E8F5E')}${T('msg','chat','Mensagens','Textos prontos para WhatsApp','#7A4FD6')}${T('eq','gear','Equipe e dados','Perfil, backup e sincronização','#5B6785')}</div>
   <h2>Ajuda</h2><div class="mg">${T('manual','book','Manual','Como usar cada função','#0E8F5E')}${standalone()?'':`<button class="mt" style="--c:#6C98FF" onclick="instalar()"><span class="ci">${ic('dl',24)}</span><b>Instalar app</b><span class="sb">Ícone na tela do celular</span></button>`}</div>`}
 function vApGlobal(){
@@ -1189,12 +1198,12 @@ function vMsgHub(){
   return backBtn("U.sub=null;render()",'Mais')+hero('Mensagens','Textos prontos para os grupos')+
   `<h2>Torneios</h2>`+(S.torneios.map(t=>`<div class="card go" onclick="msgT('${t.id}')"><div class="grow"><h3>${esc(t.nome)}</h3></div><span class="tag">escolher</span></div>`).join('')||'<div class="card flat mut">Sem torneios.</div>')+
   `<h2>Eventos</h2>`+(S.eventos.map(e=>`<div class="card go" onclick="msgE('${e.id}')"><div class="grow"><h3>${esc(e.nome)}</h3></div><span class="tag">escolher</span></div>`).join('')||'<div class="card flat mut">Sem eventos.</div>')}
-function setRole(r){ROLE=r;try{localStorage.setItem('areia_role',r)}catch(e){}buildNav();if(!can('fin')&&U.tab==='caixa')U.tab='scout';render()}
+function setRole(r){ROLE=r;ROLE_SET=true;try{localStorage.setItem('areia_role',r)}catch(e){}buildNav();if(!can('fin')&&U.tab==='caixa')U.tab=ROLE==='torcedor'?'torneios':'scout';if(ROLE==='torcedor'&&U.tab==='scout')U.tab='torneios';U.sub=null;render();scrollTo(0,0)}
 function vEq(){
   return backBtn("U.sub=null;render()",'Mais')+hero('Equipe e dados',syncLabel())+
   `<div class="card"><h3>Sincronização</h3><div class="mut sm">${DB?'Técnico e auxiliares com acesso de edição a esta página veem as mesmas duplas, torneios, eventos e sessões. Cada pessoa registra as próprias ações e o placar junta tudo.':'Para compartilhar entre celulares, o dono compartilha esta página com a equipe como colaboradores e todos entram com a conta Claude. Sem isso, os dados ficam só neste aparelho.'}</div></div>
   <div class="card"><label style="margin-top:0">Nome da arena ou do time<input id="e_r" value="${esc(S.eq.arena)}"></label><label>Técnico<input id="e_t" value="${esc(S.eq.tec)}"></label><label>Auxiliar ou estatístico<input id="e_a" value="${esc(S.eq.aux)}"></label><button class="btn full" onclick="S.eq.arena=v('e_r').trim();S.eq.tec=v('e_t').trim();S.eq.aux=v('e_a').trim();save();toast('Salvo')">Salvar</button></div>
-  <div class="card"><label style="margin-top:0">Meu perfil neste aparelho<select id="e_p" onchange="setRole(this.value)"><option value="dono" ${ROLE==='dono'?'selected':''}>Dono ou organizador (tudo)</option><option value="tecnico" ${ROLE==='tecnico'?'selected':''}>Técnico (scout e placares)</option><option value="jogador" ${ROLE==='jogador'?'selected':''}>Jogador (ver, apostar e confirmar presença)</option></select></label><div class="mut sm">O perfil muda o que aparece na tela deste aparelho. Não é uma senha.</div></div>
+  <div class="card"><b>Meu perfil</b><div class="mut sm" style="margin:4px 0 8px">${(ROLES[ROLE]||ROLES.dono).n}: ${(ROLES[ROLE]||ROLES.dono).d}</div><button class="btn sec full" onclick="perfilPicker()">Trocar perfil</button><div class="mut sm" style="margin-top:8px">O perfil muda o que aparece na tela deste aparelho. Não é uma senha.</div></div></div>
   <h2>Backup</h2><div class="card"><div class="mut sm">Cópia manual dos dados deste aparelho.</div><button class="btn full" style="margin:8px 0" onclick="copy(JSON.stringify(S))">Copiar backup</button><label>Restaurar (cole o backup)<textarea id="e_i" rows="3"></textarea></label><button class="btn sec full" onclick="restore()">Restaurar dados</button></div>
   <h2>Testar</h2><div class="card"><button class="btn sec full" onclick="demo()">Carregar exemplo</button><button class="btn dng full" style="margin-top:8px" onclick="ask('Apagar TODOS os dados do app neste aparelho?','S=DEF();U.live=null;U.tview=null;U.eview=null;render()')">Apagar tudo</button></div>`}
 function restore(){try{const o=JSON.parse(v('e_i'));if(!o||!Array.isArray(o.duplas))throw 0;S=Object.assign(DEF(),o);norm();U.live=null;render();toast('Dados restaurados')}catch(e){toast('Backup inválido')}}
@@ -1248,7 +1257,7 @@ function instModal(){
   <div class="card flat" style="margin:8px 0">• Abre em tela cheia, sem barra do navegador<br>• Funciona mesmo sem internet na quadra<br>• Atualiza sozinho quando há novidade</div>
   ${DIP?`<button class="btn full" onclick="instalar()">${ic('dl',18)} Instalar agora</button>`:passos}
   <button class="btn sec full" style="margin-top:8px" onclick="closeM()">Agora não</button>`)}
-setTimeout(()=>{try{if(standalone()||embutido()||!/^https?:/.test(location.protocol)||localStorage.getItem('areia_inst'))return;localStorage.setItem('areia_inst','1');instModal()}catch(e){}},1800);
+setTimeout(()=>{try{if(!ROLE_SET)return;if(standalone()||embutido()||!/^https?:/.test(location.protocol)||localStorage.getItem('areia_inst'))return;localStorage.setItem('areia_inst','1');instModal()}catch(e){}},1800);
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&!embutido())navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* ===== manual ===== */
@@ -1277,6 +1286,24 @@ function vManual(){
   return backBtn("U.sub=null;render()",'Mais')+hero('Manual','Aprenda a usar o app em poucos minutos')+
   `<h2>Comece em 3 passos</h2><div class="card"><div class="stp" style="margin-top:0"><i>1</i><div><b>Cadastre a dupla</b><div class="mut sm">Mais › Duplas</div></div></div><div class="stp"><i>2</i><div><b>Toque em Novo jogo ou treino</b><div class="mut sm">Na tela inicial</div></div></div><div class="stp" style="margin-bottom:0"><i>3</i><div><b>Registre os lances</b><div class="mut sm">Ao salvar, as estatísticas aparecem sozinhas</div></div></div></div>
   <h2>Cada função, passo a passo</h2><div class="man">${MAN.map(m=>`<details style="--c:${m[0]}"><summary><span class="ci">${ic(m[1],20)}</span><span>${m[2]}<small>${m[3]}</small></span></summary><div class="bd">${m[4]}</div></details>`).join('')}</div>`}
+
+/* ===== perfis ===== */
+const ROLES={
+ dono:{n:'Dono da quadra',d:'Organiza torneios, eventos e caixa',v:'Vê tudo: scout, torneios, eventos, caixa e agenda.',i:'whistle',c:'#F5B93A'},
+ tecnico:{n:'Treinador',d:'Registra o scout e analisa as duplas',v:'Registra jogos e treinos, vê estatísticas e carreira, monta torneios.',i:'chart',c:'#6C98FF'},
+ jogador:{n:'Dupla ou jogador',d:'Registra seus jogos e treinos',v:'Registra suas partidas, vê sua carreira, torneios e apostas.',i:'ball',c:'#4FC79A'},
+ torcedor:{n:'Torcedor',d:'Acompanha torneios, placar e apostas',v:'Vê torneios, placar, eventos e participa das apostas. Sem estatísticas.',i:'ticket',c:'#FF8E86'}};
+function perfilPicker(){
+  const el=document.getElementById('perfilov')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'perfilov'}));
+  el.className='pov';
+  el.innerHTML=`<div class="pin"><img src="icon-192.png" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(31,75,255,.25)" onerror="this.style.display='none'"><h1>Como você vai usar o Areia Scout?</h1><p class="mut">Escolha o seu perfil. Você pode trocar quando quiser em Mais.</p>
+  ${Object.entries(ROLES).map(([k,r])=>`<button class="pc ${ROLE_SET&&ROLE===k?'on':''}" style="--c:${r.c}" onclick="escolherPerfil('${k}')"><span class="ci">${ic(r.i,26)}</span><span style="flex:1;min-width:0"><b>${r.n}</b><small>${r.d}</small><em>${r.v}</em></span></button>`).join('')}
+  ${ROLE_SET?`<button class="btn sec full" style="margin-top:6px" onclick="document.getElementById('perfilov').remove()">Cancelar</button>`:''}</div>`}
+function escolherPerfil(k){
+  const novo=!ROLE_SET;setRole(k);const el=document.getElementById('perfilov');if(el)el.remove();
+  toast('Perfil: '+ROLES[k].n);
+  if(novo)setTimeout(()=>{try{if(standalone()||embutido()||!/^https?:/.test(location.protocol)||localStorage.getItem('areia_inst'))return;localStorage.setItem('areia_inst','1');instModal()}catch(e){}},900)}
+if(!ROLE_SET){if(ROLE==='dono'&&false){}setTimeout(perfilPicker,50)}
 /* ---------- início ---------- */
 setInterval(()=>{
   const els=document.querySelectorAll('[data-toend]');
