@@ -1261,7 +1261,7 @@ setTimeout(()=>{try{if(!ROLE_SET)return;if(standalone()||embutido()||!/^https?:/
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&!embutido())navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* ===== manual ===== */
-const SUP='suporte.areiascout@gmail.com';
+const SUP='suporte@areiascout.com.br';
 const supCard=()=>`<div class="card" style="margin-top:14px"><h3>Precisa de ajuda?</h3><div class="mut sm" style="margin:4px 0 10px">Dúvida, problema ou sugestão? Escreva para o suporte.</div><a class="btn full" style="text-decoration:none;text-align:center" href="mailto:${SUP}?subject=Areia%20Scout%20-%20Suporte">${ic('chat',18)} ${SUP}</a></div>`;
 const MAN=[
 ['#1F4BFF','users','Cadastrar as duplas','Primeiro passo de tudo',`<ol><li>Abra <b>Mais › Duplas</b>.</li><li>Digite o nome do jogador 1 e do jogador 2 e toque em adicionar.</li><li>O nome da dupla é opcional. Se ficar em branco, aparece “Ana / Bia”.</li></ol><div class="dica">As duplas cadastradas aparecem na hora de começar um jogo, montar um torneio ou usar o Rei da quadra.</div>`],

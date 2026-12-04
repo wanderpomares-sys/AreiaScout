@@ -11,7 +11,7 @@ App de vôlei de areia para duplas: scout de jogos e treinos, placar, placar na 
 Settings > Pages > Deploy from a branch > `main` / `(root)`.
 
 ## Contato
-suporte.areiascout@gmail.com
+suporte@areiascout.com.br
 
 ## Privacidade
 Estatísticas só são vistas pela dupla e por técnicos que os jogadores autorizaram. Só resultados de torneios e o aviso "buscando dupla" são públicos.
