@@ -261,6 +261,14 @@ nav button.on{color:var(--sea)}nav button.on .ib{background:color-mix(in srgb,va
 .hero .sub{padding-right:70px}
 .hero .pill{background:color-mix(in srgb,var(--hc) 22%,var(--card));color:var(--ink);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
 .hero.mh>div{position:relative;z-index:1}
+/* ===== v4: barra inferior colorida ===== */
+nav{background:linear-gradient(90deg,color-mix(in srgb,#6C98FF 14%,var(--card)),color-mix(in srgb,#F5B93A 14%,var(--card)) 25%,color-mix(in srgb,#FF8E86 14%,var(--card)) 50%,color-mix(in srgb,#4FC79A 14%,var(--card)) 75%,color-mix(in srgb,#A58BF5 14%,var(--card)));box-shadow:0 12px 30px rgba(11,27,58,.2),inset 0 1px 0 rgba(255,255,255,.7);padding:4px 2px}
+nav button[data-t=scout]{--c:#6C98FF}nav button[data-t=torneios]{--c:#F5B93A}nav button[data-t=eventos]{--c:#FF8E86}nav button[data-t=caixa]{--c:#4FC79A}nav button[data-t=mais]{--c:#A58BF5}
+nav button{color:var(--mut)}
+nav .ib{color:color-mix(in srgb,var(--c) 78%,#000);padding:5px 16px;transition:transform .15s,box-shadow .15s}
+nav button.on{color:var(--ink)}
+nav button.on .ib{background:linear-gradient(150deg,#fff,color-mix(in srgb,var(--c) 38%,#fff));box-shadow:inset 0 2px 0 #fff,inset 0 -3px 6px color-mix(in srgb,var(--c) 32%,transparent),0 7px 12px color-mix(in srgb,var(--c) 38%,transparent);transform:translateY(-3px)}
+nav button:active .ib{transform:scale(.92)}
 </style>
 </head>
 <body>
