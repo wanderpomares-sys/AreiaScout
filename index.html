@@ -307,7 +307,11 @@ nav button:active .ib{transform:scale(.92)}
 .pc .ci{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;flex:none;color:color-mix(in srgb,var(--c) 85%,#000);background:linear-gradient(150deg,#fff,color-mix(in srgb,var(--c) 34%,#fff));box-shadow:inset 0 2px 0 #fff,inset 0 -4px 8px color-mix(in srgb,var(--c) 30%,transparent),0 8px 14px color-mix(in srgb,var(--c) 28%,transparent)}
 .pc b{font:800 18px var(--fd);display:block}.pc small{display:block;font-size:13.5px;margin-top:2px;opacity:.85}.pc em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.3}
 .hero button.pill{border:0;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--hc) 24%,var(--card));color:var(--ink);font:700 13px var(--fb);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.hero[data-t=conta]{--hc:#4FC79A;--hc2:#6C98FF}
+.hero[data-t=busca]{--hc:#B79BFF;--hc2:#FF9FC4}
+.hero[data-t=res]{--hc:#F5B93A;--hc2:#8EC5FF}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -399,12 +403,13 @@ const backBtn=(code,label)=>`<button class="btn sec sm" style="margin:0 0 8px" o
 
 /* ---------- sincronização (db da página) ---------- */
 let DB=null,H={},SUB={},pushT=null;
-const syncLabel=()=>DB?'Sincronizado com a equipe':'Só neste aparelho';
+const CL_ON=()=>{try{return cloudOn()}catch(e){return false}};
+const syncLabel=()=>CL_ON()?'Na nuvem: '+CL.user.email:DB?'Sincronizado com a equipe':'Só neste aparelho';
 const rowsOf=sn=>{try{const L=Array.isArray(sn)?sn:(sn.docs||[]);return L.map(d=>({id:d.id,d:typeof d.data==='function'?d.data():d.data}))}catch(e){return[]}};
 const docOf=sn=>{try{if(!sn)return null;const d=typeof sn.data==='function'?sn.data():sn.data;return d||null}catch(e){return null}};
 const hh=s=>{const c=Object.assign({},s);delete c.ev;delete c.u;return JSON.stringify(c)};
 function metaOf(){return JSON.stringify({duplas:S.duplas,torneios:S.torneios,tid:S.tid,eventos:S.eventos,cx:S.cx,ap:S.ap,ag:S.ag,rei:S.rei,eq:S.eq})}
-function pushSoon(){if(!DB)return;clearTimeout(pushT);pushT=setTimeout(pushAll,500)}
+function pushSoon(){if(!DB)return;clearTimeout(pushT);pushT=setTimeout(window.cloudPush&&CL_ON()?cloudPush:pushAll,500)}
 async function pushAll(){
   try{
     const m=metaOf();
@@ -605,7 +610,7 @@ function vScout(){
   const A=agg(F,opp);
   h+=`<h2>${opp?'Adversários (tendências)':'Por jogador'}</h2>`+(Object.keys(A).map(n=>playerBlock(n,A[n])).join('')||'<div class="card flat mut">Sem ações deste lado. No scout, alterne para “Adversários” para registrar.</div>');
   h+=boxTable(A,'Box score');
-  h+=`<h2>Exportar</h2><div class="card row wrap"><button class="btn sec sm" onclick="exportCsv(filt())">CSV</button><button class="btn sec sm" onclick="pdfReport(filt())">PDF</button><button class="btn sec sm" onclick="copy(reportText(filt()))">Copiar relatório</button></div>`;
+  h+=`<h2>Exportar</h2><div class="card row wrap"><button class="btn sec sm" onclick="exportCsv(filt())">CSV</button><button class="btn sec sm" onclick="pdfReport(filt())">PDF</button></div>`;
   h+=`<h2>Sessões</h2>`+F.map(s=>`<div class="card go" onclick="sessDetail('${s.id}')"><div class="grow"><h3>${s.tipo==='jogo'?'Jogo vs '+esc(s.adv||'adversários'):'Treino: '+esc(s.adv||'geral')}</h3><div class="mut">${fdate(s.data)} · ${esc(dnS(s))}${s.evt?' · '+esc(s.evt):''}${s.by?' · por '+esc(s.by):''}</div></div>${s.tipo==='jogo'&&s.sets.length?`<span class="tag ${res(s).win?'ok':'bad'}">${s.sets.map(x=>x.a+'×'+x.b).join(' ')}</span>`:s.fim?'':'<span class="tag gold">ao vivo</span>'}</div>`).join('');
   return h}
 
@@ -722,7 +727,7 @@ function sessDetail(id){
   ${pts.length?`<h2>Mapa (${pts.length} marcações)</h2><div class="card">${court(pts)}</div>`:''}
   ${videoCard(s)}
   <label>Observações do técnico<textarea id="s_n" rows="3">${esc(s.notes)}</textarea></label>
-  <div class="row wrap"><button class="btn" onclick="getS('${id}').notes=v('s_n');save();closeM();toast('Salvo')">Salvar nota</button><button class="btn sec" onclick="copy(sessText(getS('${id}')))">Copiar resumo</button><button class="btn sec" onclick="exportCsv([getS('${id}')])">CSV</button><button class="btn sec" onclick="pdfReport([getS('${id}')])">PDF</button>${s.fim?`<button class="btn sec" onclick="getS('${id}').fim=false;U.live='${id}';closeM();render()">Retomar</button>`:''}<button class="btn dng" onclick="ask('Excluir esta sessão?','delSess(\\'${id}\\')')">Excluir</button></div>`)}
+  <div class="row wrap"><button class="btn" onclick="getS('${id}').notes=v('s_n');save();closeM();toast('Salvo')">Salvar nota</button><button class="btn sec" onclick="exportCsv([getS('${id}')])">CSV</button><button class="btn sec" onclick="pdfReport([getS('${id}')])">PDF</button>${s.fim?`<button class="btn sec" onclick="getS('${id}').fim=false;U.live='${id}';closeM();render()">Retomar</button>`:''}<button class="btn dng" onclick="ask('Excluir esta sessão?','delSess(\\'${id}\\')')">Excluir</button></div>`)}
 function delSess(id){const s=getS(id);if(s)s.del=true;if(U.live===id)U.live=null;render()}
 
 /* ===== vídeo sincronizado ===== */
@@ -1159,7 +1164,7 @@ function ledgerCsv(k){return['data,descricao,categoria,valor'].concat(S.cx[k].sl
 
 /* ---------- Mais ---------- */
 function vMais(){
-  if(U.sub)return({manual:vManual,carreira:vCarreira,duplas:vDuplas,apostas:vApGlobal,rei:vRei,ag:vAg,msg:vMsgHub,eq:vEq}[U.sub]||vMais0)();
+  if(U.sub)return({manual:vManual,carreira:vCarreira,duplas:vDuplas,apostas:vApGlobal,rei:vRei,ag:vAg,msg:vMsgHub,eq:vEq,conta:vConta,busca:vBusca,res:vRes}[U.sub]||vMais0)();
   return vMais0().replace('<button class="tvf"',instCard()+'<button class="tvf"')}
 function vMais0(){
   const nome=S.eq.arena||'Areia Scout',ini=(nome.trim()[0]||'A').toUpperCase(),papel=(ROLES[ROLE]||ROLES.dono).n;
@@ -1169,7 +1174,8 @@ function vMais0(){
   <button class="tvf" onclick="tvHelp()"><div class="tvt2"><b>Placar na TV</b><span>Jogo ao vivo, tabela, resultados e apostas</span><i class="go">${ic('tv',16)}Abrir</i></div><div class="mock"><div class="mp"><small>NÓS</small>21</div><div class="mp b"><small>ELES</small>17</div></div></button>
   <h2>Jogar</h2><div class="mg">${T('apostas','ticket','Apostas','Fichas, sem dinheiro · '+S.ap.bettors.length+' no jogo','#D63F2F')}${T('rei','crown','Rei da quadra',S.rei.court.length?S.rei.queue.length+' na fila':'Quem ganha, fica','#B7791F')}</div>
   ${ROLE==='torcedor'?'':`<h2>Estatísticas</h2><div class="mg">${T('carreira','chart','Carreira','Números por jogador, ano a ano','#1F4BFF')}</div>`}
-  <h2>Gestão</h2><div class="mg">${T('duplas','users','Duplas',S.duplas.length+(S.duplas.length===1?' cadastrada':' cadastradas'),'#1F4BFF')}${T('ag','cal','Agenda',prox?prox+' à frente':'Nada marcado','#0E8F5E')}${T('msg','chat','Mensagens','Textos prontos para WhatsApp','#7A4FD6')}${T('eq','gear','Equipe e dados','Perfil, backup e sincronização','#5B6785')}</div>
+  <h2>Gestão</h2><div class="mg">${T('duplas','users','Duplas',S.duplas.length+(S.duplas.length===1?' cadastrada':' cadastradas'),'#1F4BFF')}${T('ag','cal','Agenda',prox?prox+' à frente':'Nada marcado','#0E8F5E')}${T('msg','chat','Mensagens','Textos prontos para WhatsApp','#7A4FD6')}${T('eq','gear','Equipe e dados','Perfil, backup e sincronização','#5B6785')}${T('conta','users','Conta e acesso',CL_ON()?'Duplas, técnicos e código':'Entrar e guardar na nuvem','#0E8F5E')}</div>
+  <h2>Comunidade</h2><div class="mg">${T('res','trophy','Resultados','Campeonatos publicados','#B7791F')}${T('busca','chat','Procuro dupla','Mural de anúncios','#7A4FD6')}</div>
   <h2>Ajuda</h2><div class="mg">${T('manual','book','Manual','Como usar cada função','#0E8F5E')}${standalone()?'':`<button class="mt" style="--c:#6C98FF" onclick="instalar()"><span class="ci">${ic('dl',24)}</span><b>Instalar app</b><span class="sb">Ícone na tela do celular</span></button>`}</div>${supCard()}`}
 function vApGlobal(){
   const A=S.ap;settleAll();
@@ -1201,7 +1207,7 @@ function vMsgHub(){
 function setRole(r){ROLE=r;ROLE_SET=true;try{localStorage.setItem('areia_role',r)}catch(e){}buildNav();if(!can('fin')&&U.tab==='caixa')U.tab=ROLE==='torcedor'?'torneios':'scout';if(ROLE==='torcedor'&&U.tab==='scout')U.tab='torneios';U.sub=null;render();scrollTo(0,0)}
 function vEq(){
   return backBtn("U.sub=null;render()",'Mais')+hero('Equipe e dados',syncLabel())+
-  `<div class="card"><h3>Sincronização</h3><div class="mut sm">${DB?'Técnico e auxiliares com acesso de edição a esta página veem as mesmas duplas, torneios, eventos e sessões. Cada pessoa registra as próprias ações e o placar junta tudo.':'Para compartilhar entre celulares, o dono compartilha esta página com a equipe como colaboradores e todos entram com a conta Claude. Sem isso, os dados ficam só neste aparelho.'}</div></div>
+  `<div class="card"><h3>Sincronização</h3><div class="mut sm">${CL_ON()?'Seus dados ficam na nuvem e acompanham sua conta em qualquer aparelho. Técnicos só veem as estatísticas das duplas que autorizarem. Gerencie em <b>Mais → Conta e acesso</b>.':'Sem login, os dados ficam só neste aparelho. Entre em <b>Mais → Conta e acesso</b> para guardar na nuvem e liberar técnicos.'}</div></div>
   <div class="card"><label style="margin-top:0">Nome da arena ou do time<input id="e_r" value="${esc(S.eq.arena)}"></label><label>Técnico<input id="e_t" value="${esc(S.eq.tec)}"></label><label>Auxiliar ou estatístico<input id="e_a" value="${esc(S.eq.aux)}"></label><button class="btn full" onclick="S.eq.arena=v('e_r').trim();S.eq.tec=v('e_t').trim();S.eq.aux=v('e_a').trim();save();toast('Salvo')">Salvar</button></div>
   <div class="card"><b>Meu perfil</b><div class="mut sm" style="margin:4px 0 8px">${(ROLES[ROLE]||ROLES.dono).n}: ${(ROLES[ROLE]||ROLES.dono).d}</div><button class="btn sec full" onclick="perfilPicker()">Trocar perfil</button><div class="mut sm" style="margin-top:8px">O perfil muda o que aparece na tela deste aparelho. Não é uma senha.</div></div></div>
   <h2>Backup</h2><div class="card"><div class="mut sm">Cópia manual dos dados deste aparelho.</div><button class="btn full" style="margin:8px 0" onclick="copy(JSON.stringify(S))">Copiar backup</button><label>Restaurar (cole o backup)<textarea id="e_i" rows="3"></textarea></label><button class="btn sec full" onclick="restore()">Restaurar dados</button></div>
@@ -1273,7 +1279,8 @@ const MAN=[
 ['#6C98FF','chart','Estatísticas e análises','Na tela inicial e ao abrir um jogo',`<ol><li>Na tela inicial, veja <b>Destaques</b> (mais pontos, melhor recepção, mais erros) e a <b>Análise</b>, com filtros por período, tipo, dupla e evento.</li><li>Alterne entre <b>Nossa dupla</b> e <b>Adversários</b>.</li><li>Toque em qualquer jogo ou treino para ver o detalhe: sets, side-out, momentum, box score e mapa da quadra.</li></ol>`],
 ['#7F8CFF','chart','Carreira de cada jogador','Mais › Carreira',`<ol><li>Abra <b>Mais › Carreira</b>.</li><li>Filtre por ano e por jogos ou treinos.</li><li>Veja para cada jogador: aces, nota média de passe, recepção perfeita, eficiência de ataque e a evolução sessão a sessão.</li></ol>`],
 ['#A58BF5','dl','Vídeo sincronizado','Cada lance leva ao momento do vídeo',`<ol><li>Ao começar a gravar, toque em <b>Começou</b> no card “Gravando vídeo?” da tela ao vivo.</li><li>Depois, abra o jogo, cole o <b>link do vídeo</b> (começando com https://) e toque em <b>Salvar vídeo</b>.</li><li>Cada lance ganha um <b>▶ com o tempo</b>. Tocando nele, o vídeo abre exatamente naquele ponto.</li><li>Esqueceu de marcar? Informe o tempo do vídeo em que aconteceu o 1º lance (mm:ss).</li></ol>`],
-['#4FC79A','share','Relatórios e exportação','CSV e PDF de cada sessão',`<ol><li>Abra um jogo ou treino e toque em <b>CSV</b> (planilha) ou <b>PDF</b> (relatório).</li><li>Use <b>Copiar resumo</b> para colar o resumo em outro lugar.</li><li>Escreva suas anotações no campo de <b>Observações do técnico</b> e toque em Salvar nota.</li></ol>`],
+['#4FC79A','users','Conta e acesso do técnico','Login, código da dupla e autorização',`<ol><li>Em <b>Mais → Conta e acesso</b>, entre com e-mail e senha (ou Google).</li><li>O jogador toca em <b>Ativar</b> na sua dupla e recebe um <b>código</b>. O parceiro entra com esse código.</li><li>O técnico usa <b>Pedir acesso</b> com o código. Os jogadores aprovam em <b>Autorizar</b>. Autorizou uma vez, fica autorizado até <b>Revogar</b>.</li><li>Os dados ficam na nuvem e aparecem em qualquer aparelho em que você entrar.</li></ol>`],
+['#4FC79A','share','Relatórios e exportação','CSV e PDF de cada sessão',`<ol><li>Abra um jogo ou treino e toque em <b>CSV</b> (planilha) ou <b>PDF</b> (relatório).</li><li>As estatísticas ficam só com a dupla e com técnicos autorizados. Por privacidade, não há botão para copiar o resumo em texto.</li><li>Escreva suas anotações no campo de <b>Observações do técnico</b> e toque em Salvar nota.</li></ol>`],
 ['#F5B93A','trophy','Torneios','Aba Torneios',`<ol><li>Toque em <b>Novo</b> e escolha o formato: <b>Grupos e mata-mata</b>, <b>Pontos corridos</b> ou <b>Mata-mata</b>.</li><li>Selecione as duplas participantes e crie o torneio. As chaves e a tabela são montadas sozinhas.</li><li>Toque em cada jogo para jogar o placar ou lançar o resultado.</li><li>Acompanhe a <b>classificação</b>, as <b>apostas</b> e o <b>caixa</b> do torneio nas abas dele.</li></ol>`],
 ['#FF8E86','ticket','Apostas com fichas','Brincadeira, sem dinheiro',`<ol><li>Abra <b>Mais › Apostas</b> e cadastre os apostadores. Todos começam com fichas.</li><li>Escolha um torneio e aposte nos jogos abertos.</li><li>As fichas são divididas entre quem acertou quando o jogo termina.</li></ol>`],
 ['#F5B93A','crown','Rei da quadra','Quem ganha, fica',`<ol><li>Abra <b>Mais › Rei da quadra</b> e selecione as duplas presentes.</li><li>As duas primeiras entram na quadra e as outras formam a fila.</li><li>Toque em <b>Venceu</b> na dupla vencedora. Ela fica, e a próxima da fila entra.</li><li>O <b>ranking de vitórias</b> aparece embaixo.</li></ol>`],
@@ -1306,13 +1313,218 @@ function escolherPerfil(k){
   toast('Perfil: '+ROLES[k].n);
   if(novo)setTimeout(()=>{try{if(standalone()||embutido()||!/^https?:/.test(location.protocol)||localStorage.getItem('areia_inst'))return;localStorage.setItem('areia_inst','1');instModal()}catch(e){}},900)}
 if(!ROLE_SET){if(ROLE==='dono'&&false){}setTimeout(perfilPicker,50)}
+/* ===== nuvem: login, duplas, autorização do técnico e sincronização (Supabase) ===== */
+const SBU='https://ibfghedgyxvyredykluq.supabase.co',SBK='sb_publishable_aYmNNwzu9n2yQLRIwsvbBg_QE56XdsK';
+const CL={sb:null,user:null,nome:'',duplas:[],membros:[],sol:[],nomes:{},ok:false,t:0,err:'',google:false,res:null,anu:null};
+const cloudOn=()=>!!(CL.sb&&CL.user);
+const cErr=e=>{const m=String((e&&e.message)||e||'Erro');
+  if(/Invalid login/i.test(m))return'E-mail ou senha incorretos';if(/not confirmed/i.test(m))return'Confirme o e-mail antes de entrar';
+  if(/already registered/i.test(m))return'Este e-mail já tem conta. Use Entrar';if(/at least|weak/i.test(m))return'A senha precisa ter pelo menos 6 caracteres';
+  if(/codigo nao encontrado/i.test(m))return'Código não encontrado';if(/ja tem os dois/i.test(m))return'Esta dupla já tem os dois jogadores';
+  if(/ja tem acesso/i.test(m))return'Você já tem acesso a esta dupla';if(/Failed to fetch|NetworkError/i.test(m))return'Sem conexão';return m};
+HT.conta=['users'];HT.busca=['chat'];HT.res=['trophy'];
+const hs=s=>{const c=Object.assign({},s);delete c.u;return JSON.stringify(c)};
+const vazio=()=>!S.torneios.length&&!S.eventos.length&&!S.ag.length&&!S.cx.time.length&&!S.cx.arena.length&&!S.ap.bets.length&&!S.ap.bettors.length;
+
+/* ---------- entrada ---------- */
+async function cloudBoot(){
+  try{
+    if(!window.supabase||!/^https?:/.test(location.protocol)||embutido())return false;
+    CL.sb=supabase.createClient(SBU,SBK,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    CL.sb.auth.onAuthStateChange((ev,ses)=>{setTimeout(()=>{
+      if(ev==='SIGNED_OUT'){CL.user=null;CL.ok=false;DB=null;try{CL.sb.removeAllChannels()}catch(e){}showLogin();return}
+      if(ev==='PASSWORD_RECOVERY'){novaSenha();return}
+      if(ses&&ses.user)cloudStart(ses.user)},0)});
+    fetch(SBU+'/auth/v1/settings',{headers:{apikey:SBK}}).then(r=>r.json()).then(j=>{CL.google=!!(j&&j.external&&j.external.google);if($('#login'))showLogin(true)}).catch(()=>{});
+    const{data}=await CL.sb.auth.getSession();
+    if(data&&data.session)await cloudStart(data.session.user);
+    else if(!localStorage.getItem('areia_skip'))showLogin();
+    return true;
+  }catch(e){return false}
+}
+async function cloudStart(u){
+  if(CL.user&&CL.user.id===u.id)return;
+  CL.user=u;MY=u.id;DB={cloud:1};
+  try{const last=localStorage.getItem('areia_uid');if(last&&last!==u.id){S=DEF();H={};norm()}localStorage.setItem('areia_uid',u.id);localStorage.removeItem('areia_skip')}catch(e){}
+  S.sessions.forEach(s=>s.ev.forEach(e=>{if(!e.u||e.u==='local')e.u=MY}));
+  hideLogin();
+  CL.nome=(u.user_metadata&&u.user_metadata.nome)||(u.email||'').split('@')[0];
+  try{await CL.sb.from('areia_perfis').upsert({id:u.id,nome:CL.nome},{onConflict:'id',ignoreDuplicates:true})}catch(e){}
+  await loadAll();
+  try{CL.sb.channel('areia-'+MY).on('postgres_changes',{event:'*',schema:'public',table:'areia_sessoes'},p=>{
+    if(p.eventType==='DELETE'||!p.new)return;if(applyRemote(p.new)){norm();rerender()}}).subscribe()}catch(e){}
+  toast('Conectado: '+(u.email||''));
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloudOn()&&Date.now()-CL.t>30000)loadAll()});
+setInterval(()=>{if(document.visibilityState==='visible'&&cloudOn()&&Date.now()-CL.t>90000)loadAll()},30000);
+
+/* ---------- tela de login ---------- */
+function hideLogin(){const e=$('#login');if(e)e.remove()}
+function showLogin(keep){
+  const old=$('#login');const v0=old?{e:v('lg_e'),n:v('lg_n')}:{e:'',n:''};hideLogin();
+  const el=document.createElement('div');el.id='login';
+  el.style.cssText='position:fixed;inset:0;z-index:9999;background:var(--bg);overflow:auto;display:flex;align-items:center;justify-content:center;padding:18px';
+  el.innerHTML=`<div class="card" style="width:100%;max-width:400px;margin:0"><div style="text-align:center;margin-bottom:10px"><div style="font:800 26px var(--fd)">Areia Scout</div><div class="mut sm">Entre para guardar seus dados na nuvem e usar em qualquer aparelho.</div></div>
+  ${CL.google?`<button class="btn full" style="margin-bottom:10px" onclick="lgGoogle()">Entrar com Google</button><div class="mut sm" style="text-align:center;margin-bottom:8px">ou com e-mail</div>`:''}
+  <label style="margin-top:0">Seu nome (só para criar conta)<input id="lg_n" autocomplete="name" value="${esc(v0.n)}"></label>
+  <label>E-mail<input id="lg_e" type="email" autocomplete="email" inputmode="email" value="${esc(v0.e)}"></label>
+  <label>Senha<input id="lg_s" type="password" autocomplete="current-password"></label>
+  <div id="lg_m" class="mut sm" style="min-height:20px;margin:8px 0"></div>
+  <div class="row"><button class="btn" style="flex:1" onclick="lgEntrar()">Entrar</button><button class="btn sec" style="flex:1" onclick="lgCriar()">Criar conta</button></div>
+  <button class="btn sec full sm" style="margin-top:8px" onclick="lgReset()">Esqueci a senha</button>
+  <button class="btn sec full sm" style="margin-top:8px" onclick="lgPular()">Usar sem login (só neste aparelho)</button></div>`;
+  document.body.appendChild(el)}
+const lgMsg=(t,bad)=>{const e=$('#lg_m');if(e){e.textContent=t;e.style.color=bad?'var(--adv)':''}};
+async function lgEntrar(){const e=v('lg_e').trim(),s=v('lg_s');if(!e||!s){lgMsg('Informe e-mail e senha',1);return}
+  lgMsg('Entrando...');const r=await CL.sb.auth.signInWithPassword({email:e,password:s});if(r.error)lgMsg(cErr(r.error),1)}
+async function lgCriar(){const e=v('lg_e').trim(),s=v('lg_s'),n=v('lg_n').trim();if(!n){lgMsg('Informe seu nome',1);return}if(!e||s.length<6){lgMsg('Informe e-mail e uma senha de 6 ou mais caracteres',1);return}
+  lgMsg('Criando conta...');const r=await CL.sb.auth.signUp({email:e,password:s,options:{data:{nome:n},emailRedirectTo:location.origin}});
+  if(r.error){lgMsg(cErr(r.error),1);return}if(!r.data.session)lgMsg('Enviamos um e-mail para '+e+'. Confirme nele e volte aqui para entrar.')}
+async function lgReset(){const e=v('lg_e').trim();if(!e){lgMsg('Informe o e-mail para receber o link',1);return}
+  const r=await CL.sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin});lgMsg(r.error?cErr(r.error):'Se o e-mail existir, enviamos o link para criar nova senha.',!!r.error)}
+async function lgGoogle(){const r=await CL.sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(r.error)lgMsg(cErr(r.error),1)}
+function lgPular(){try{localStorage.setItem('areia_skip','1')}catch(e){}hideLogin()}
+function novaSenha(){hideLogin();modal('Nova senha',`<label style="margin-top:0">Nova senha<input id="ns" type="password" autocomplete="new-password"></label><button class="btn full" style="margin-top:10px" onclick="salvarSenha()">Salvar senha</button>`)}
+async function salvarSenha(){const s=v('ns');if(s.length<6){toast('Use 6 ou mais caracteres');return}const r=await CL.sb.auth.updateUser({password:s});if(r.error)toast(cErr(r.error));else{closeM();toast('Senha alterada')}}
+async function sair(){try{await CL.sb.auth.signOut()}catch(e){}try{localStorage.removeItem('areia_skip')}catch(e){}}
+
+/* ---------- carregar da nuvem ---------- */
+async function loadAll(){
+  if(!cloudOn())return;const sb=CL.sb,me=CL.user.id;
+  try{
+    const m=await sb.from('areia_membros').select('dupla_id,user_id,papel,areia_duplas(id,codigo,nome,jogador1,jogador2)');if(m.error)throw m.error;
+    CL.membros=m.data||[];
+    CL.duplas=CL.membros.filter(r=>r.user_id===me&&r.areia_duplas).map(r=>({id:r.dupla_id,papel:r.papel,codigo:r.areia_duplas.codigo,nome:r.areia_duplas.nome,p1:r.areia_duplas.jogador1,p2:r.areia_duplas.jogador2}));
+    CL.duplas.forEach(c=>{let d=S.duplas.find(x=>x.cid===c.id);if(!d){d={id:uid(),cid:c.id};S.duplas.push(d)}Object.assign(d,{p1:c.p1,p2:c.p2,nome:c.nome,papel:c.papel,codigo:c.codigo})});
+    S.duplas.filter(d=>d.cid&&d.papel==='tecnico'&&!CL.duplas.some(c=>c.id===d.cid)).forEach(d=>{S.sessions=S.sessions.filter(s=>s.dupla!==d.id);S.duplas=S.duplas.filter(x=>x!==d)});
+    const so=await sb.from('areia_solicitacoes').select('dupla_id,tecnico_id,status');CL.sol=so.data||[];
+    const ids=[...new Set([...CL.membros.map(r=>r.user_id),...CL.sol.map(r=>r.tecnico_id)])];
+    const pf=ids.length?await sb.from('areia_perfis').select('id,nome').in('id',ids):{data:[]};
+    CL.nomes=Object.fromEntries((pf.data||[]).map(p=>[p.id,p.nome]));
+    const ss=await sb.from('areia_sessoes').select('id,dupla_id,dados');if(ss.error)throw ss.error;(ss.data||[]).forEach(applyRemote);
+    const pv=await sb.from('areia_privado').select('chave,dados');if(pv.error)throw pv.error;(pv.data||[]).forEach(r=>{if(r.chave==='meta')applyMeta(r.dados)});
+    norm();CL.ok=true;CL.t=Date.now();CL.err='';
+  }catch(e){CL.err=cErr(e)}
+  rerender();cloudPush();
+}
+function applyRemote(r){
+  const h=r&&r.dados;if(!h||!h.id)return false;
+  const d=S.duplas.find(x=>x.cid===r.dupla_id);if(!d)return false;
+  let s=getS(h.id),ch=false;
+  if(!s){s=Object.assign({},h,{dupla:d.id,ev:h.ev||[]});S.sessions.push(s);ch=true;H['s'+h.id]=hs(s)}
+  else{const pend=H['s'+h.id]!==hs(s);
+    if(mergeEv(s,h.ev||[]))ch=true;
+    if((h.u||0)>(s.u||0)){const ev=s.ev;Object.assign(s,h,{ev,dupla:d.id});ch=true}
+    if(!pend)H['s'+h.id]=hs(s)}
+  return ch}
+function applyMeta(d){
+  if(!d||!(d.u>(S.metaU||0)))return;
+  if(S.metaU===0&&!vazio())return;
+  ['eventos','cx','ap','ag','rei','eq','torneios','tid'].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});
+  S.metaU=d.u;H.meta=metaJson()}
+const metaJson=()=>JSON.stringify({eventos:S.eventos,cx:S.cx,ap:S.ap,ag:S.ag,rei:S.rei,eq:S.eq,torneios:S.torneios,tid:S.tid});
+
+/* ---------- enviar para a nuvem ---------- */
+let cPushing=false,cAgain=false;
+async function cloudPush(){
+  if(!cloudOn()||!CL.ok)return;
+  if(cPushing){cAgain=true;return}
+  cPushing=true;
+  try{await pushSess();await pushMeta();await pushTorn()}catch(e){CL.err=cErr(e)}
+  cPushing=false;if(cAgain){cAgain=false;setTimeout(cloudPush,300)}
+}
+async function pushSess(){
+  for(const s of S.sessions){
+    const d=dup(s.dupla);if(!d||!d.cid)continue;
+    if(H['s'+s.id]===hs(s))continue;
+    const r=await CL.sb.from('areia_sessoes').select('dados').eq('id',s.id).maybeSingle();
+    if(r.data&&r.data.dados&&r.data.dados.ev)mergeEv(s,r.data.dados.ev);
+    const u=Date.now();s.u=u;
+    const x=await CL.sb.from('areia_sessoes').upsert({id:s.id,dupla_id:d.cid,dados:Object.assign({},s,{dupla:d.cid,u})});
+    if(x.error)throw x.error;
+    H['s'+s.id]=hs(s)}
+}
+async function pushMeta(){
+  const m=metaJson();if(H.meta===m)return;
+  const u=Date.now(),x=await CL.sb.from('areia_privado').upsert({user_id:CL.user.id,chave:'meta',dados:Object.assign(JSON.parse(m),{u})});
+  if(x.error)throw x.error;S.metaU=u;H.meta=m}
+const tPub=t=>{const c=Object.assign({},t);delete c.fin;const nomes={};(t.g||[]).flat().forEach(i=>nomes[i]=dn(i));(t.jogos||[]).forEach(j=>{if(j.a)nomes[j.a]=dn(j.a);if(j.b)nomes[j.b]=dn(j.b)});c.nomes=nomes;return c};
+async function pushTorn(){
+  const ids=[];
+  for(const t of S.torneios){ids.push(t.id);const p=tPub(t),k=JSON.stringify(p);if(H['t'+t.id]===k)continue;
+    const x=await CL.sb.from('areia_torneios').upsert({id:t.id,nome:t.nome||'Torneio',data:t.data||null,local:t.local||'',dados:p,criado_por:CL.user.id});
+    if(x.error)throw x.error;H['t'+t.id]=k}
+  for(const id of (H.tids||[])){if(!ids.includes(id)){await CL.sb.from('areia_torneios').delete().eq('id',id);delete H['t'+id]}}
+  H.tids=ids}
+
+/* ---------- ações de conta ---------- */
+async function cAct(fn,ok){try{await fn();await loadAll();if(ok)toast(ok)}catch(e){toast(cErr(e))}}
+const ativarNuvem=id=>cAct(async()=>{const d=dup(id);const r=await CL.sb.rpc('areia_criar_dupla',{p_nome:d.nome||'',p_j1:d.p1,p_j2:d.p2});if(r.error)throw r.error;d.cid=r.data.id;d.papel='jogador';d.codigo=r.data.codigo},'Dupla ativada na nuvem');
+const entrarCodigo=()=>{const c=v('cx_c').trim();if(!c)return;cAct(async()=>{const r=await CL.sb.rpc('areia_entrar_dupla',{p_codigo:c});if(r.error)throw r.error},'Você entrou na dupla')};
+function pedirAcesso(){const c=v('cx_t').trim();if(!c)return;cAct(async()=>{const r=await CL.sb.rpc('areia_pedir_acesso',{p_codigo:c});if(r.error)throw r.error;
+  const x=(r.data||[])[0];if(x){let m={};try{m=JSON.parse(localStorage.getItem('areia_req')||'{}')}catch(e){}m[x.id]=[x.nome||x.jogador1+' / '+x.jogador2];localStorage.setItem('areia_req',JSON.stringify(m))}},'Pedido enviado. Os jogadores precisam autorizar.')}
+const decidir=(d,t,ok)=>cAct(async()=>{const r=await CL.sb.rpc('areia_decidir_acesso',{p_dupla:d,p_tecnico:t,p_autorizar:ok});if(r.error)throw r.error},ok?'Técnico autorizado':'Pedido recusado');
+const revogar=(d,t)=>cAct(async()=>{const r=await CL.sb.rpc('areia_revogar_acesso',{p_dupla:d,p_tecnico:t});if(r.error)throw r.error},'Acesso revogado');
+const deixar=d=>cAct(async()=>{const r=await CL.sb.from('areia_membros').delete().eq('dupla_id',d).eq('user_id',CL.user.id);if(r.error)throw r.error},'Você saiu');
+
+/* ---------- telas ---------- */
+function vConta(){
+  const voltar=backBtn("U.sub=null;render()",'Mais');
+  if(!CL.sb)return voltar+hero('Conta e acesso','Nuvem indisponível')+`<div class="card"><b>Aqui os dados ficam só neste aparelho.</b><div class="mut sm" style="margin-top:6px">Para entrar na sua conta, guardar na nuvem e liberar técnicos, abra o app em <b>areiascout.com.br</b>.</div></div>`;
+  if(!CL.user)return voltar+hero('Conta e acesso','Sem login')+`<div class="card"><div class="mut sm">Entre para guardar seus dados na nuvem, usar em outros aparelhos e liberar técnicos.</div><button class="btn full" style="margin-top:10px" onclick="showLogin()">Entrar ou criar conta</button></div>`;
+  const me=CL.user.id;let req={};try{req=JSON.parse(localStorage.getItem('areia_req')||'{}')}catch(e){}
+  const nm=i=>esc(CL.nomes[i]||'Usuário');
+  let h=voltar+hero('Conta e acesso',esc(CL.user.email||''),`<button class="btn lt sm" onclick="loadAll();toast('Atualizando...')">Atualizar</button>`);
+  if(CL.err)h+=`<div class="card" style="border-color:var(--adv)"><b>Aviso</b><div class="mut sm">${esc(CL.err)}</div></div>`;
+  h+=`<h2>Minhas duplas na nuvem</h2>`;
+  h+=CL.duplas.map(c=>{const jog=c.papel==='jogador';
+    const pend=CL.sol.filter(s=>s.dupla_id===c.id&&s.status==='pendente'),aut=CL.membros.filter(m=>m.dupla_id===c.id&&m.papel==='tecnico');
+    return`<div class="card"><div class="row sp"><b>${esc(c.nome||c.p1+' / '+c.p2)}</b><span class="tag">${jog?'Jogador':'Técnico'}</span></div><div class="mut sm">${esc(c.p1)} · ${esc(c.p2)}</div>
+    ${jog?`<div class="row sp" style="margin-top:8px"><div><div class="mut sm">Código da dupla</div><div style="font:800 22px var(--fd);letter-spacing:2px">${esc(c.codigo)}</div></div><button class="btn sec sm" onclick="copy('${esc(c.codigo)}')">Copiar</button></div>
+    <div class="mut sm" style="margin-top:6px">O parceiro entra com este código. O técnico usa o código para pedir acesso e você autoriza abaixo.</div>
+    ${pend.map(p=>`<div class="row sp" style="margin-top:8px"><span><b>${nm(p.tecnico_id)}</b> pede acesso</span><span class="row"><button class="btn sm" onclick="decidir('${c.id}','${p.tecnico_id}',true)">Autorizar</button><button class="btn sec sm" onclick="decidir('${c.id}','${p.tecnico_id}',false)">Recusar</button></span></div>`).join('')}
+    ${aut.map(a=>`<div class="row sp" style="margin-top:8px"><span>Técnico: <b>${nm(a.user_id)}</b></span><button class="btn sec sm" onclick="ask('Revogar o acesso deste técnico às estatísticas da dupla?','revogar(\\'${c.id}\\',\\'${a.user_id}\\')')">Revogar</button></div>`).join('')}`
+    :`<div class="mut sm" style="margin-top:6px">Você acompanha esta dupla como técnico, com autorização dos jogadores.</div><button class="btn sec sm" style="margin-top:8px" onclick="ask('Deixar de acompanhar esta dupla? Os dados dela saem deste aparelho.','deixar(\\'${c.id}\\')')">Deixar de acompanhar</button>`}</div>`}).join('')||`<div class="card flat mut">Nenhuma dupla na nuvem ainda.</div>`;
+  const locais=S.duplas.filter(d=>!d.cid);
+  if(locais.length)h+=`<h2>Ativar na nuvem</h2><div class="card"><div class="mut sm">Use só para a sua dupla. Quem ativa vira jogador e recebe o código.</div>${locais.map(d=>`<div class="row sp" style="margin-top:8px"><span>${esc(dn(d.id))}</span><button class="btn sm" onclick="ativarNuvem('${d.id}')">Ativar</button></div>`).join('')}</div>`;
+  h+=`<h2>Entrar numa dupla</h2><div class="card"><div class="mut sm">Sou jogador e recebi o código do parceiro.</div><div class="row" style="margin-top:8px"><input id="cx_c" placeholder="Código" style="flex:1;text-transform:uppercase"><button class="btn" onclick="entrarCodigo()">Entrar</button></div></div>`;
+  h+=`<h2>Sou técnico</h2><div class="card"><div class="mut sm">Peça o código à dupla. Você só vê as estatísticas depois que os jogadores autorizarem. Autorizou uma vez, fica autorizado até revogarem.</div><div class="row" style="margin-top:8px"><input id="cx_t" placeholder="Código da dupla" style="flex:1;text-transform:uppercase"><button class="btn" onclick="pedirAcesso()">Pedir acesso</button></div>
+  ${CL.sol.filter(s=>s.tecnico_id===me&&s.status!=='autorizado').map(s=>`<div class="mut sm" style="margin-top:8px">${esc((req[s.dupla_id]||['Dupla'])[0])}: ${({pendente:'aguardando autorização',recusado:'recusado',revogado:'acesso revogado'})[s.status]||s.status}</div>`).join('')}</div>`;
+  h+=`<div class="card" style="margin-top:14px"><div class="mut sm">Privacidade: estatísticas só aparecem para os jogadores da dupla e para técnicos autorizados por eles. Resultados de torneios e anúncios de "procura dupla" são públicos para quem tem conta.</div></div>
+  <button class="btn sec full" style="margin-top:10px" onclick="ask('Sair da conta neste aparelho?','sair()')">Sair da conta</button>`;
+  return h}
+
+async function loadRes(){
+  try{const r=await CL.sb.from('areia_torneios').select('id,nome,data,local,dados').order('data',{ascending:false}).limit(40);CL.res=r.data||[]}catch(e){CL.res=[]}
+  CL.resL=0;rerender()}
+function vRes(){
+  const voltar=backBtn("U.sub=null;render()",'Mais');
+  if(!cloudOn())return voltar+hero('Resultados','Campeonatos')+`<div class="card mut">Entre na sua conta para ver os resultados de campeonatos de outras duplas.</div>`;
+  if(!CL.res&&!CL.resL){CL.resL=1;loadRes()}
+  const L=CL.res||[];
+  return voltar+hero('Resultados','Campeonatos publicados')+(L.length?L.map(t=>{const d=t.dados||{},nm=d.nomes||{},J=(d.jogos||[]).filter(j=>j.sa!=null&&j.sb!=null);
+    return`<details class="card"><summary><b>${esc(t.nome)}</b><div class="mut sm">${esc(t.data||'')}${t.local?' · '+esc(t.local):''} · ${J.length} jogos com resultado</div></summary>${J.map(j=>`<div class="row sp" style="margin-top:6px"><span class="${j.sa>j.sb?'up':''}">${esc(nm[j.a]||'?')}</span><b>${j.sa} × ${j.sb}</b><span class="${j.sb>j.sa?'up':''}">${esc(nm[j.b]||'?')}</span></div>`).join('')||'<div class="mut sm" style="margin-top:6px">Sem resultados ainda.</div>'}</details>`}).join(''):`<div class="card flat mut">${CL.res?'Nenhum campeonato publicado ainda.':'Carregando...'}</div>`)}
+
+async function loadAnu(){
+  try{const r=await CL.sb.from('areia_anuncios').select('id,titulo,texto,cidade,autor,criado_por,criado').order('criado',{ascending:false}).limit(50);CL.anu=r.data||[]}catch(e){CL.anu=[]}
+  CL.anuL=0;rerender()}
+function vBusca(){
+  const voltar=backBtn("U.sub=null;render()",'Mais');
+  if(!cloudOn())return voltar+hero('Procuro dupla','Mural')+`<div class="card mut">Entre na sua conta para ver e publicar anúncios de quem procura dupla.</div>`;
+  if(!CL.anu&&!CL.anuL){CL.anuL=1;loadAnu()}
+  const L=CL.anu||[];
+  return voltar+hero('Procuro dupla','Mural',`<button class="btn lt sm" onclick="novoAnuncio()">${ic('plus',16)}Anunciar</button>`)+(L.length?L.map(a=>`<div class="card"><div class="row sp"><b>${esc(a.titulo)}</b>${a.criado_por===CL.user.id?`<button class="btn sec sm" onclick="ask('Apagar este anúncio?','apagarAnuncio(\\'${a.id}\\')')">Apagar</button>`:''}</div><div class="mut sm">${esc(a.autor)}${a.cidade?' · '+esc(a.cidade):''}</div><div style="margin-top:6px">${esc(a.texto)}</div></div>`).join(''):`<div class="card flat mut">${CL.anu?'Nenhum anúncio ainda. Seja o primeiro.':'Carregando...'}</div>`)}
+function novoAnuncio(){modal('Procuro dupla',`<label style="margin-top:0">Título<input id="an_t" placeholder="Ex.: Jogador de direita procura dupla"></label><label>Cidade<input id="an_c"></label><label>Detalhes (nível, dias, contato)<textarea id="an_x" rows="4"></textarea></label><div class="mut sm">O texto fica visível para quem tem conta. Não coloque dados que você não queira divulgar.</div><button class="btn full" style="margin-top:10px" onclick="salvarAnuncio()">Publicar</button>`)}
+async function salvarAnuncio(){const t=v('an_t').trim();if(!t){toast('Informe o título');return}
+  const r=await CL.sb.from('areia_anuncios').insert({titulo:t,cidade:v('an_c').trim(),texto:v('an_x').trim(),autor:CL.nome||''});if(r.error){toast(cErr(r.error));return}closeM();loadAnu()}
+async function apagarAnuncio(id){await CL.sb.from('areia_anuncios').delete().eq('id',id);loadAnu()}
 /* ---------- início ---------- */
 setInterval(()=>{
   const els=document.querySelectorAll('[data-toend]');
   els.forEach(el=>{const r=Math.ceil((+el.dataset.toend-Date.now())/1000);el.textContent=Math.max(0,r);if(r<=0&&!el.dataset.done){el.dataset.done=1;rerender()}});
 },1000);
 window.addEventListener('hashchange',hashTV);
-buildNav();render();hashTV();initSync();
+buildNav();render();hashTV();cloudBoot().then(ok=>{if(!ok)initSync()});
 </script>
 </body>
 </html>
