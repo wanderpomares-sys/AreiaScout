@@ -1375,7 +1375,7 @@ function instModal(){
   ${DIP?`<button class="btn full" onclick="instalar()">${ic('dl',18)} Instalar agora</button>`:passos}
   <button class="btn sec full" style="margin-top:8px" onclick="closeM()">Agora não</button>`)}
 setTimeout(()=>{try{if(!ROLE_SET)return;if(standalone()||telaLarga()||embutido()||!/^https?:/.test(location.protocol)||localStorage.getItem('areia_inst'))return;localStorage.setItem('areia_inst','1');instModal()}catch(e){}},1800);
-try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&!embutido())navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&!embutido()){const tinhaControle=!!navigator.serviceWorker.controller;let recarregou=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinhaControle&&!recarregou){recarregou=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}}catch(e){}
 
 /* ===== manual ===== */
 const SUP='suporte@areiascout.com.br';
