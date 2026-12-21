@@ -1,6 +1,6 @@
 # Areia Scout
 
-App de vôlei de areia para duplas: scout de jogos e treinos, placar, placar na TV, torneios, eventos, caixa e apostas com fichas.
+App de vôlei de areia para duplas: scout de jogos e treinos, placar, placar na TV, torneios, eventos, caixa e palpites com fichas.
 
 - `index.html`: o app inteiro (arquivo único). Publicado pelo GitHub Pages.
 - `manifest.webmanifest`, `sw.js`, `icon-*.png`: instalação como app e funcionamento sem internet.

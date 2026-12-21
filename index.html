@@ -1002,7 +1002,7 @@ function tvPages(){
     const nx=T.jogos.filter(j=>j.sa==null&&j.a&&j.b&&!j.bye).slice(0,6),ul=T.jogos.filter(j=>j.sa!=null).slice(-6).reverse();
     P.push(`<div class="tvl"><div><h1>Próximos jogos</h1>${nx.map(j=>`<div class="big" style="margin-bottom:1.2vh;font-size:clamp(22px,3.8vw,48px)">${esc(dn(j.a))} × ${esc(dn(j.b))}</div>`).join('')||'<div class="mut">Sem jogos pendentes</div>'}</div><div><h1>Resultados</h1>${ul.map(j=>`<div class="big" style="margin-bottom:1.2vh;font-size:clamp(22px,3.8vw,48px)">${esc(dn(j.a))} <span style="color:var(--gold)">${j.sa}×${j.sb}</span> ${esc(dn(j.b))}</div>`).join('')||'<div class="mut">Sem resultados</div>'}</div></div>`);
     const bt=S.ap.bettors.slice().sort((a,b)=>b.f-a.f).slice(0,6);
-    if(bt.length)P.push(`<h1>Quadro de apostas</h1>`+bt.map((b,k)=>`<div class="big" style="display:flex;justify-content:space-between;margin-bottom:1.2vh"><span>${k+1}. ${esc(b.n)}</span><span style="color:var(--gold)">${b.f} fichas</span></div>`).join(''));
+    if(bt.length)P.push(`<h1>Quadro de palpites</h1>`+bt.map((b,k)=>`<div class="big" style="display:flex;justify-content:space-between;margin-bottom:1.2vh"><span>${k+1}. ${esc(b.n)}</span><span style="color:var(--gold)">${b.f} fichas</span></div>`).join(''));
   }
   if(S.rei.court.length)P.push(`<h1>Rei da quadra</h1><div class="big">Na quadra: ${S.rei.court.map(id=>esc(dn(id))).join(' × ')}</div>`+Object.keys(S.rei.wins).sort((a,b)=>S.rei.wins[b]-S.rei.wins[a]).slice(0,6).map(id=>`<div class="big" style="font-size:clamp(22px,3.8vw,48px)">${esc(dn(id))} · ${S.rei.wins[id]} vitórias</div>`).join(''));
   if(!P.length)P.push(`<h1>${esc(S.eq.arena||'Areia Scout')}</h1><div class="mut" style="font-size:clamp(18px,3vw,40px)">Crie um torneio ou inicie um jogo para aparecer aqui.</div>`);
@@ -1015,7 +1015,7 @@ function drawTV(){
   const html=`${U.tvAuto?'':'<button class="btn sec sm tvx" onclick="closeTV()">Fechar</button>'}<div class="tvh"><span>${esc((live&&live.evt)||(T&&T.nome)||S.eq.arena||'AREIA SCOUT').toUpperCase()}</span><span>${clk}</span></div>${body}`;
   if(html!==tvLast){$('#tv').innerHTML=html;tvLast=html}}
 function hashTV(){if(location.hash==='#tv'){U.tvAuto=1;openTV()}else if(U.tvAuto){closeTV()}}
-function tvHelp(){modal('Placar na TV',`<p>Para mostrar o placar na TV, abra o mesmo link do app no navegador da TV (ou de um computador ligado nela) e acrescente <b>#tv</b> no final do endereço.</p><p class="mut">A tela mostra o jogo ao vivo com placar, saque, tempos e set point. Sem jogo ao vivo, alterna classificação, próximos jogos, resultados e apostas. Na TV, entre com a mesma conta do celular para ver os seus dados.</p><div class="col"><button class="btn full" onclick="closeM();openTV()">Abrir a TV neste aparelho</button></div>`)}
+function tvHelp(){modal('Placar na TV',`<p>Para mostrar o placar na TV, abra o mesmo link do app no navegador da TV (ou de um computador ligado nela) e acrescente <b>#tv</b> no final do endereço.</p><p class="mut">A tela mostra o jogo ao vivo com placar, saque, tempos e set point. Sem jogo ao vivo, alterna classificação, próximos jogos, resultados e palpites. Na TV, entre com a mesma conta do celular para ver os seus dados.</p><div class="col"><button class="btn full" onclick="closeM();openTV()">Abrir a TV neste aparelho</button></div>`)}
 function tvBracket(T){
   let h='<div style="display:flex;gap:2vw;align-items:stretch;height:70vh">';
   for(let k=1;k<=T.rounds;k++){const L=T.jogos.filter(j=>j.fase==='m'+k&&!j.bye);
@@ -1134,10 +1134,10 @@ function genT(){
 /* ---------- detalhe ---------- */
 function vTorneio(T){
   const ch=champion(T),secs=[['jogos',T.tipo==='mata'?'Chave':'Jogos']];
-  if(T.tipo!=='mata')secs.push(['classif','Tabela']);secs.push(['apostas','Apostas']);if(can('fin'))secs.push(['caixa','Caixa']);
+  if(T.tipo!=='mata')secs.push(['classif','Tabela']);secs.push(['apostas','Palpites']);if(can('fin'))secs.push(['caixa','Caixa']);
   if(!secs.some(x=>x[0]===U.tsec))U.tsec='jogos';
   let h=backBtn("U.tview=null;render()",'Torneios')+hero(esc(T.nome),`${TIPOS[T.tipo][0]} · ${FMT[T.fmt].n}<br>${fdate(T.data)}${T.local?' · '+esc(T.local):''}`);
-  h+=`<div class="row wrap"><button class="btn sec sm" onclick="tvHelp()">${ic('tv',16)}Placar na TV</button><button class="btn sec sm" onclick="msgT('${T.id}')">${ic('chat',16)}Mensagem</button>${can('edit')?`<button class="btn sec sm" onclick="ask('Excluir este torneio e as apostas dele?','delT(\\'${T.id}\\')')">${ic('trash',16)}Excluir</button>`:''}</div>`;
+  h+=`<div class="row wrap"><button class="btn sec sm" onclick="tvHelp()">${ic('tv',16)}Placar na TV</button><button class="btn sec sm" onclick="msgT('${T.id}')">${ic('chat',16)}Mensagem</button>${can('edit')?`<button class="btn sec sm" onclick="ask('Excluir este torneio e os palpites dele?','delT(\\'${T.id}\\')')">${ic('trash',16)}Excluir</button>`:''}</div>`;
   if(ch)h+=`<div class="card" style="background:var(--gold);border-color:var(--gold);color:#3b2a00;text-align:center;margin-top:12px"><div class="sm" style="font-weight:700">Dupla campeã</div><div class="num" style="font-size:36px;font-weight:800;line-height:1.1">${esc(dn(ch))}</div></div>`;
   h+=seg(secs,'tsec',U.tsec);
   if(U.tsec==='jogos')h+=tJogos(T);else if(U.tsec==='classif')h+=tClassif(T);else if(U.tsec==='apostas')h+=vApostas(T);else h+=caixaT(T);
@@ -1183,22 +1183,22 @@ function optBtn(mk,opt,label){const{pool,by}=mkPool(mk),st=by[opt]||0;
   return`<button class="chip" style="flex:1;text-align:left;border-radius:14px;padding:10px 12px" onclick="betModal('${mk}','${opt}')"><b>${esc(label)}</b><div class="mut sm">${st} fichas${st?' · paga '+(pool/st).toFixed(2).replace('.',',')+'×':''}</div></button>`}
 function vApostas(T){
   settleAll();const A=S.ap;
-  let h=`<div class="card"><h3>${ic('ticket',16)} Quadro de apostas</h3><div class="mut sm">Só fichas, sem dinheiro. Cada apostador começa com 100. O prêmio de cada jogo é dividido entre quem acertou, na proporção das fichas apostadas.</div>
-  <div class="row" style="margin-top:10px"><input id="b_n" placeholder="Nome do apostador" aria-label="Nome do apostador"><button class="btn" onclick="bAdd()">Entrar</button></div>
+  let h=`<div class="card"><h3>${ic('ticket',16)} Quadro de palpites</h3><div class="mut sm">Só fichas, sem dinheiro. Cada participante começa com 100. O prêmio de cada jogo é dividido entre quem acertou, na proporção das fichas usadas no palpite.</div>
+  <div class="row" style="margin-top:10px"><input id="b_n" placeholder="Nome do participante" aria-label="Nome do participante"><button class="btn" onclick="bAdd()">Entrar</button></div>
   ${A.bettors.slice().sort((a,b)=>b.f-a.f).map((b,k)=>`<div class="rowi"><span class="num" style="width:22px;font-size:20px">${k+1}</span><span style="flex:1">${esc(b.n)}</span><b>${b.f} fichas</b></div>`).join('')}</div>`;
   if(!A.bettors.length)return h;
   if(!champion(T)){const mk='c:'+T.id,ids=T.g.flat();h+=`<h2>Quem leva o título?</h2><div class="card"><div class="row wrap">${ids.map(id=>optBtn(mk,id,dn(id))).join('')}</div></div>`}
   const open=T.jogos.filter(j=>j.a&&j.b&&j.sa==null);
   if(open.length)h+=`<h2>Jogos abertos</h2>`+open.map(j=>{const mk='j:'+T.id+':'+j.id;return`<div class="card"><div class="mut sm">${gameLabel(T,j)||'Jogo'}</div><div class="row" style="margin-top:6px">${optBtn(mk,'a',dn(j.a))}${optBtn(mk,'b',dn(j.b))}</div></div>`}).join('');
   const my=A.bets.filter(b=>b.mk.split(':')[1]===T.id).slice().reverse();
-  if(my.length)h+=`<h2>Apostas feitas</h2><div class="card">${my.map(b=>{const bt=A.bettors.find(x=>x.id===b.by);return`<div class="rowi"><div style="flex:1"><b>${esc(bt?bt.n:'?')}</b> · ${b.f} fichas em ${esc(optName(b))}</div><span class="tag ${b.st==='won'?'ok':b.st==='lost'?'bad':''}">${{open:'aberta',won:'+'+b.pay,lost:'perdeu',refund:'devolvida'}[b.st]}</span></div>`}).join('')}</div>`;
-  h+=`<button class="btn sec sm" style="margin-top:10px" onclick="ask('Zerar as fichas e apostas de todos?','S.ap={bettors:S.ap.bettors.map(b=>({...b,f:100})),bets:[]};render()')">Zerar fichas</button>`;
+  if(my.length)h+=`<h2>Palpites feitos</h2><div class="card">${my.map(b=>{const bt=A.bettors.find(x=>x.id===b.by);return`<div class="rowi"><div style="flex:1"><b>${esc(bt?bt.n:'?')}</b> · ${b.f} fichas em ${esc(optName(b))}</div><span class="tag ${b.st==='won'?'ok':b.st==='lost'?'bad':''}">${{open:'aberta',won:'+'+b.pay,lost:'perdeu',refund:'devolvida'}[b.st]}</span></div>`}).join('')}</div>`;
+  h+=`<button class="btn sec sm" style="margin-top:10px" onclick="ask('Zerar as fichas e os palpites de todos?','S.ap={bettors:S.ap.bettors.map(b=>({...b,f:100})),bets:[]};render()')">Zerar fichas</button>`;
   return h}
 function optName(b){const p=b.mk.split(':'),T=getT(p[1]);if(p[0]==='c')return'campeão: '+dn(b.opt);const j=T&&T.jogos.find(x=>x.id===p[2]);return j?dn(b.opt==='a'?j.a:j.b):'?'}
 function bAdd(){const n=v('b_n').trim();if(!n)return;S.ap.bettors.push({id:uid(),n,f:100});render()}
 function betModal(mk,opt){
-  const A=S.ap;if(!A.bettors.length){toast('Cadastre um apostador');return}
-  modal('Apostar',`<p><b>${esc(optName({mk,opt}))}</b></p><label>Apostador<select id="p_b">${A.bettors.map(b=>`<option value="${b.id}" ${A.last===b.id?'selected':''}>${esc(b.n)} (${b.f})</option>`).join('')}</select></label><label>Fichas<input id="p_f" type="number" inputmode="numeric" value="10"></label><button class="btn full" onclick="placeBet('${mk}','${opt}')">Confirmar aposta</button>`)}
+  const A=S.ap;if(!A.bettors.length){toast('Cadastre um participante');return}
+  modal('Dar palpite',`<p><b>${esc(optName({mk,opt}))}</b></p><label>Participante<select id="p_b">${A.bettors.map(b=>`<option value="${b.id}" ${A.last===b.id?'selected':''}>${esc(b.n)} (${b.f})</option>`).join('')}</select></label><label>Fichas<input id="p_f" type="number" inputmode="numeric" value="10"></label><button class="btn full" onclick="placeBet('${mk}','${opt}')">Confirmar palpite</button>`)}
 function placeBet(mk,opt){const bt=S.ap.bettors.find(x=>x.id===v('p_b')),f=parseInt(v('p_f'));if(!bt||!(f>0)||f>bt.f){toast('Fichas insuficientes');return}bt.f-=f;S.ap.last=bt.id;S.ap.bets.push({id:uid(),by:bt.id,mk,opt,f,st:'open'});closeM();render()}
 
 /* ---------- caixa do torneio ---------- */
@@ -1332,24 +1332,24 @@ function ledgerCsv(k){return['data,descricao,categoria,valor'].concat(S.cx[k].sl
 
 /* ---------- Mais ---------- */
 function vMais(){
-  if(U.sub)return({manual:vManual,carreira:vCarreira,duplas:vDuplas,apostas:vApGlobal,rei:vRei,ag:vAg,msg:vMsgHub,eq:vEq,conta:vConta,busca:vBusca,res:vRes}[U.sub]||vMais0)();
+  if(U.sub)return({manual:vManual,carreira:vCarreira,duplas:vDuplas,apostas:vApGlobal,rei:vRei,ag:vAg,msg:vMsgHub,eq:vEq,conta:vConta,busca:vBusca,res:vRes,legal:vLegal}[U.sub]||vMais0)();
   return vMais0().replace('<button class="tvf"',instCard()+'<button class="tvf"')}
 function vMais0(){
   const nome=S.eq.arena||'Areia Scout',ini=(nome.trim()[0]||'A').toUpperCase(),papel=(ROLES[ROLE]||ROLES.dono).n;
   const prox=S.ag.length+S.torneios.filter(t=>t.data>=today()).length+S.eventos.filter(e=>e.data>=today()).length;
   const T=(k,i,n,d,c)=>`<button class="mt" style="--c:${c}" onclick="U.sub='${k}';render()"><span class="ci">${ic(i,24)}</span><b>${n}</b><span class="sb">${d}</span></button>`;
   return`<div class="hero mh" data-t="mais"><div class="av">${esc(ini)}</div><div class="grow" style="flex:1;min-width:0"><h1>${esc(nome)}</h1><div class="sub">${S.eq.tec?'Téc. '+esc(S.eq.tec):'Sem técnico definido'}${S.eq.aux?' · Aux. '+esc(S.eq.aux):''}</div><div class="row wrap" style="margin-top:10px"><button class="pill" style="cursor:pointer;font:inherit" onclick="perfilPicker()" aria-label="Trocar perfil">${papel} ▾</button><span class="pill">${syncLabel()}</span></div></div></div>
-  <button class="tvf" onclick="tvHelp()"><div class="tvt2"><b>Placar na TV</b><span>Jogo ao vivo, tabela, resultados e apostas</span><i class="go">${ic('tv',16)}Abrir</i></div><div class="mock"><div class="mp"><small>NÓS</small>21</div><div class="mp b"><small>ELES</small>17</div></div></button>
-  <h2>Jogar</h2><div class="mg">${T('apostas','ticket','Apostas','Fichas, sem dinheiro · '+S.ap.bettors.length+' no jogo','#D63F2F')}${T('rei','crown','Rei da quadra',S.rei.court.length?S.rei.queue.length+' na fila':'Quem ganha, fica','#B7791F')}</div>
+  <button class="tvf" onclick="tvHelp()"><div class="tvt2"><b>Placar na TV</b><span>Jogo ao vivo, tabela, resultados e palpites</span><i class="go">${ic('tv',16)}Abrir</i></div><div class="mock"><div class="mp"><small>NÓS</small>21</div><div class="mp b"><small>ELES</small>17</div></div></button>
+  <h2>Jogar</h2><div class="mg">${T('apostas','ticket','Palpites','Fichas, sem dinheiro · '+S.ap.bettors.length+' no jogo','#D63F2F')}${T('rei','crown','Rei da quadra',S.rei.court.length?S.rei.queue.length+' na fila':'Quem ganha, fica','#B7791F')}</div>
   ${ROLE==='torcedor'?'':`<h2>Estatísticas</h2><div class="mg">${T('carreira','chart','Carreira','Números por jogador, ano a ano','#1F4BFF')}</div>`}
   <h2>Gestão</h2><div class="mg">${T('duplas','users','Duplas',S.duplas.length+(S.duplas.length===1?' cadastrada':' cadastradas'),'#1F4BFF')}${T('ag','cal','Agenda',prox?prox+' à frente':'Nada marcado','#0E8F5E')}${T('msg','chat','Mensagens','Textos prontos para WhatsApp','#7A4FD6')}${T('eq','gear','Equipe e dados','Perfil, backup e sincronização','#5B6785')}${T('conta','users','Conta e acesso',CL_ON()?'Duplas, técnicos e código':'Entrar e guardar na nuvem','#0E8F5E')}</div>
   <h2>Comunidade</h2><div class="mg">${T('res','trophy','Resultados','Campeonatos publicados','#B7791F')}${T('busca','chat','Procuro dupla','Mural de anúncios','#7A4FD6')}</div>
-  <h2>Ajuda</h2><div class="mg">${T('manual','book','Manual','Como usar cada função','#0E8F5E')}${standalone()||telaLarga()?'':`<button class="mt" style="--c:#6C98FF" onclick="instalar()"><span class="ci">${ic('dl',24)}</span><b>Instalar app</b><span class="sb">Ícone na tela do celular</span></button>`}</div>${supCard()}`}
+  <h2>Ajuda</h2><div class="mg">${T('manual','book','Manual','Como usar cada função','#0E8F5E')}${T('legal','book','Privacidade e termos','Política, regras e excluir conta','#5B6785')}${standalone()||telaLarga()?'':`<button class="mt" style="--c:#6C98FF" onclick="instalar()"><span class="ci">${ic('dl',24)}</span><b>Instalar app</b><span class="sb">Ícone na tela do celular</span></button>`}</div>${supCard()}`}
 function vApGlobal(){
   const A=S.ap;settleAll();
-  return backBtn("U.sub=null;render()",'Mais')+hero('Apostas com fichas','Brincadeira da galera, sem dinheiro')+
-  `<div class="card"><div class="row"><input id="b_n" placeholder="Nome do apostador" aria-label="Nome do apostador"><button class="btn" onclick="bAdd()">Entrar</button></div>${A.bettors.slice().sort((a,b)=>b.f-a.f).map((b,k)=>`<div class="rowi"><span class="num" style="width:22px;font-size:20px">${k+1}</span><span style="flex:1">${esc(b.n)}</span><b>${b.f} fichas</b></div>`).join('')}</div>`+
-  `<h2>Apostar em um torneio</h2>`+(S.torneios.length?S.torneios.map(t=>`<div class="card go" onclick="U.tab='torneios';U.tview='${t.id}';U.tsec='apostas';render()"><div class="grow"><h3>${esc(t.nome)}</h3><div class="mut sm">${t.jogos.filter(j=>j.a&&j.b&&j.sa==null).length} jogos abertos</div></div><span class="tag">abrir</span></div>`).join(''):'<div class="card flat mut">Crie um torneio para abrir apostas.</div>')}
+  return backBtn("U.sub=null;render()",'Mais')+hero('Palpites com fichas','Brincadeira da galera, sem dinheiro')+
+  `<div class="card"><div class="row"><input id="b_n" placeholder="Nome do participante" aria-label="Nome do participante"><button class="btn" onclick="bAdd()">Entrar</button></div>${A.bettors.slice().sort((a,b)=>b.f-a.f).map((b,k)=>`<div class="rowi"><span class="num" style="width:22px;font-size:20px">${k+1}</span><span style="flex:1">${esc(b.n)}</span><b>${b.f} fichas</b></div>`).join('')}</div>`+
+  `<h2>Palpites em um torneio</h2>`+(S.torneios.length?S.torneios.map(t=>`<div class="card go" onclick="U.tab='torneios';U.tview='${t.id}';U.tsec='apostas';render()"><div class="grow"><h3>${esc(t.nome)}</h3><div class="mut sm">${t.jogos.filter(j=>j.a&&j.b&&j.sa==null).length} jogos abertos</div></div><span class="tag">abrir</span></div>`).join(''):'<div class="card flat mut">Crie um torneio para abrir os palpites.</div>')}
 function vRei(){const R=S.rei;
   let h=backBtn("U.sub=null;render()",'Mais')+hero('Rei da quadra','Quem ganha, fica');
   if(!R.court.length)return h+`<div class="card">${S.duplas.length?picker('r'):'<div class="mut">Cadastre as duplas primeiro.</div>'}<div class="mut sm" style="margin-top:8px">As duas primeiras entram na quadra e as outras formam a fila.</div><button class="btn full" style="margin-top:8px" onclick="reiStart()">Iniciar com as duplas selecionadas</button></div>`;
@@ -1437,7 +1437,7 @@ setTimeout(()=>{try{if(!ROLE_SET)return;if(standalone()||telaLarga()||embutido()
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&!embutido()){const tinhaControle=!!navigator.serviceWorker.controller;let recarregou=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinhaControle&&!recarregou){recarregou=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}}catch(e){}
 
 /* ===== manual ===== */
-const SUP='suporte@areiascout.com.br';
+const SUP='contato@wprepresenta-apps.com.br';
 const supCard=()=>`<div class="card" style="margin-top:14px"><h3>Precisa de ajuda?</h3><div class="mut sm" style="margin:4px 0 10px">Dúvida, problema ou sugestão? Escreva para o suporte.</div><a class="btn full" style="text-decoration:none;text-align:center" href="mailto:${SUP}?subject=Areia%20Scout%20-%20Suporte">${ic('chat',18)} ${SUP}</a></div>`;
 const MAN=[
 ['#1F4BFF','users','Cadastrar as duplas','Primeiro passo de tudo',`<ol><li>Abra <b>Mais › Duplas</b>.</li><li>Toque em <b>Nova</b>, digite o nome do jogador 1 e do jogador 2 e toque em <b>Salvar</b>.</li><li>O nome da dupla é opcional. Se ficar em branco, aparece “Ana / Bia”.</li></ol><div class="dica">As duplas cadastradas aparecem na hora de começar um jogo, montar um torneio ou usar o Rei da quadra.</div>`],
@@ -1445,14 +1445,14 @@ const MAN=[
 ['#F5B93A','timer','Registrar os lances (Scout)','O coração do app',`<ol><li>Na tela do jogo ao vivo, escolha o jogador que executou a ação.</li><li>Toque no resultado do fundamento: <b>Saque</b> (ace, em jogo, erro), <b>Recepção</b> (perfeita, boa, erro), <b>Ataque</b>, <b>Bloqueio</b> ou <b>Defesa</b>.</li><li>Errou o toque? Use <b>Desfazer</b>.</li><li>Marque os pontos do placar com <b>+1 nós</b> e <b>+1 adv.</b>.</li><li>Ao fim do set, toque em <b>Fechar set</b>. No último, <b>Salvar jogo</b>.</li></ol><div class="dica">Registre durante o jogo mesmo, no ritmo da quadra. Os detalhes extras abaixo são opcionais.</div>`],
 ['#FF8E86','pin','Detalhes do lance: nota, tipo e local','Opcional, logo após cada lance',`<ol><li>O card <b>Último</b> mostra o lance que você acabou de registrar.</li><li><b>Nota de 0 a 3</b> para saque e passe: 0 erro, 1 só devolve, 2 boa, 3 perfeita. Isso gera a <b>nota média de passe</b>.</li><li>Escolha o <b>tipo</b> do lance (por exemplo, viagem ou cortada), quando houver opções.</li><li>Toque em <b>Marcar na quadra</b> e depois no ponto onde a bola caiu.</li></ol>`],
 ['#4FC79A','chart','Placar do jogo','Aba Placar, para a galera acompanhar',`<ol><li>Em jogo ao vivo, toque em <b>Placar</b> no topo.</li><li>Toque no lado que pontuou. O app controla set, saque, tempo e set point.</li><li>Volte para <b>Scout</b> quando quiser registrar os lances.</li></ol>`],
-['#7C9BB8','tv','Placar na TV','Mostre o jogo numa tela grande',`<ol><li>Abra o link do app no navegador da TV, ou de um computador ligado nela.</li><li>Acrescente <b>#tv</b> no final do endereço.</li><li>Com jogo ao vivo, a TV mostra placar, saque e tempos. Sem jogo, alterna classificação, próximos jogos, resultados e apostas.</li></ol><div class="dica">A TV também precisa estar conectada à internet.</div>`],
+['#7C9BB8','tv','Placar na TV','Mostre o jogo numa tela grande',`<ol><li>Abra o link do app no navegador da TV, ou de um computador ligado nela.</li><li>Acrescente <b>#tv</b> no final do endereço.</li><li>Com jogo ao vivo, a TV mostra placar, saque e tempos. Sem jogo, alterna classificação, próximos jogos, resultados e palpites.</li></ol><div class="dica">A TV também precisa estar conectada à internet.</div>`],
 ['#6C98FF','chart','Estatísticas e análises','Na tela inicial e ao abrir um jogo',`<ol><li>Na tela inicial, veja <b>Destaques</b> (mais pontos, melhor recepção, mais erros) e a <b>Análise</b>, com filtros por período, tipo, dupla e evento.</li><li>Alterne entre <b>Nossa dupla</b> e <b>Adversários</b>.</li><li>Toque em qualquer jogo ou treino para ver o detalhe: sets, side-out, momentum, box score e mapa da quadra.</li></ol>`],
 ['#7F8CFF','chart','Carreira de cada jogador','Mais › Carreira',`<ol><li>Abra <b>Mais › Carreira</b>.</li><li>Filtre por ano e por jogos ou treinos.</li><li>Veja para cada jogador: aces, nota média de passe, recepção perfeita, eficiência de ataque e a evolução sessão a sessão.</li></ol>`],
 ['#A58BF5','dl','Vídeo sincronizado','Cada lance leva ao momento do vídeo',`<ol><li>Ao começar a gravar, toque em <b>Começou</b> no card “Gravando vídeo?” da tela ao vivo.</li><li>Depois, abra o jogo, cole o <b>link do vídeo</b> (começando com https://) e toque em <b>Salvar vídeo</b>.</li><li>Cada lance ganha um <b>▶ com o tempo</b>. Tocando nele, o vídeo abre exatamente naquele ponto.</li><li>Esqueceu de marcar? Informe o tempo do vídeo em que aconteceu o 1º lance (mm:ss).</li></ol>`],
 ['#4FC79A','users','Conta e acesso do técnico','Login, código da dupla e autorização',`<ol><li>Em <b>Mais → Conta e acesso</b>, entre com e-mail e senha (ou Google).</li><li>O jogador toca em <b>Ativar</b> na sua dupla e recebe um <b>código</b>. O parceiro entra com esse código.</li><li>O técnico usa <b>Pedir acesso</b> com o código. Os jogadores aprovam em <b>Autorizar</b>. Autorizou uma vez, fica autorizado até <b>Revogar</b>.</li><li>Os dados ficam na nuvem e aparecem em qualquer aparelho em que você entrar.</li></ol>`],
 ['#4FC79A','share','Relatórios e exportação','CSV e PDF de cada sessão',`<ol><li>Abra um jogo ou treino e toque em <b>CSV</b> (planilha) ou <b>PDF</b> (relatório).</li><li>As estatísticas ficam só com a dupla e com técnicos autorizados. Por privacidade, não há botão para copiar o resumo em texto.</li><li>Escreva suas anotações no campo de <b>Observações do técnico</b> e toque em Salvar nota.</li></ol>`],
-['#F5B93A','trophy','Torneios','Aba Torneios',`<ol><li>Toque em <b>Novo</b> e escolha o formato: <b>Grupos e mata-mata</b>, <b>Pontos corridos</b> ou <b>Mata-mata</b>.</li><li>Selecione as duplas participantes e crie o torneio. As chaves e a tabela são montadas sozinhas.</li><li>Toque em cada jogo para jogar o placar ou lançar o resultado.</li><li>Acompanhe a <b>classificação</b>, as <b>apostas</b> e o <b>caixa</b> do torneio nas abas dele.</li></ol>`],
-['#FF8E86','ticket','Apostas com fichas','Brincadeira, sem dinheiro',`<ol><li>Abra <b>Mais › Apostas</b> e cadastre os apostadores. Todos começam com fichas.</li><li>Escolha um torneio e aposte nos jogos abertos.</li><li>As fichas são divididas entre quem acertou quando o jogo termina.</li></ol>`],
+['#F5B93A','trophy','Torneios','Aba Torneios',`<ol><li>Toque em <b>Novo</b> e escolha o formato: <b>Grupos e mata-mata</b>, <b>Pontos corridos</b> ou <b>Mata-mata</b>.</li><li>Selecione as duplas participantes e crie o torneio. As chaves e a tabela são montadas sozinhas.</li><li>Toque em cada jogo para jogar o placar ou lançar o resultado.</li><li>Acompanhe a <b>classificação</b>, os <b>palpites</b> e o <b>caixa</b> do torneio nas abas dele.</li></ol>`],
+['#FF8E86','ticket','Palpites com fichas','Brincadeira, sem dinheiro',`<ol><li>Abra <b>Mais › Palpites</b> e cadastre os participantes. Todos começam com fichas.</li><li>Escolha um torneio e dê seu palpite nos jogos abertos.</li><li>As fichas são divididas entre quem acertou quando o jogo termina.</li></ol>`],
 ['#F5B93A','crown','Rei da quadra','Quem ganha, fica',`<ol><li>Abra <b>Mais › Rei da quadra</b> e selecione as duplas presentes.</li><li>As duas primeiras entram na quadra e as outras formam a fila.</li><li>Toque em <b>Venceu</b> na dupla vencedora. Ela fica, e a próxima da fila entra.</li><li>O <b>ranking de vitórias</b> aparece embaixo.</li></ol>`],
 ['#FF8E86','party','Eventos','Churrasco, festa, resenha',`<ol><li>Na aba <b>Eventos</b>, toque em <b>Novo</b> e informe nome, data, hora e local.</li><li>Dentro do evento: confirme <b>convidados</b>, lance as <b>compras</b> e controle o <b>caixa</b>.</li><li>O app calcula o custo por pessoa e ajuda a cobrar de cada um.</li><li>Use as <b>Mensagens</b> para gerar convite e cobrança prontos para o WhatsApp.</li></ol>`],
 ['#4FC79A','wallet','Caixa','Time, arena e torneios',`<ol><li>Abra a aba <b>Caixa</b> (visível só para a organização).</li><li>Lance as entradas e saídas de cada caixa: time, arena e bar, torneios e eventos.</li><li>Veja o <b>saldo</b> de cada um e o saldo geral.</li></ol>`],
@@ -1470,8 +1470,8 @@ function vManual(){
 const ROLES={
  dono:{n:'Dono da quadra',d:'Organiza torneios, eventos e caixa',v:'Vê tudo: scout, torneios, eventos, caixa e agenda.',i:'whistle',c:'#F5B93A'},
  tecnico:{n:'Treinador',d:'Registra o scout e analisa as duplas',v:'Registra jogos e treinos, vê estatísticas e carreira, monta torneios.',i:'chart',c:'#6C98FF'},
- jogador:{n:'Dupla ou jogador',d:'Registra seus jogos e treinos',v:'Registra suas partidas, vê sua carreira, torneios e apostas.',i:'ball',c:'#4FC79A'},
- torcedor:{n:'Torcedor',d:'Acompanha torneios, placar e apostas',v:'Vê torneios, placar, eventos e participa das apostas. Sem estatísticas.',i:'ticket',c:'#FF8E86'}};
+ jogador:{n:'Dupla ou jogador',d:'Registra seus jogos e treinos',v:'Registra suas partidas, vê sua carreira, torneios e palpites.',i:'ball',c:'#4FC79A'},
+ torcedor:{n:'Torcedor',d:'Acompanha torneios, placar e palpites',v:'Vê torneios, placar, eventos e participa dos palpites. Sem estatísticas.',i:'ticket',c:'#FF8E86'}};
 function perfilPicker(){
   const el=document.getElementById('perfilov')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'perfilov'}));
   el.className='pov';
@@ -1543,7 +1543,8 @@ function showLogin(keep){
   <div id="lg_m" class="mut sm" style="min-height:20px;margin:8px 0"></div>
   <div class="row"><button class="btn" style="flex:1" onclick="lgEntrar()">Entrar</button><button class="btn sec" style="flex:1" onclick="lgCriar()">Criar conta</button></div>
   <button class="btn sec full sm" style="margin-top:8px" onclick="lgReset()">Esqueci a senha</button>
-  <button class="btn sec full sm" style="margin-top:8px" onclick="lgPular()">Usar sem login (só neste aparelho)</button></div>`;
+  <button class="btn sec full sm" style="margin-top:8px" onclick="lgPular()">Usar sem login (só neste aparelho)</button>
+  <div class="mut sm" style="text-align:center;margin-top:12px">Ao criar conta você aceita os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</div></div>`;
   document.body.appendChild(el)}
 const lgMsg=(t,bad)=>{const e=$('#lg_m');if(e){e.textContent=t;e.style.color=bad?'var(--adv)':''}};
 async function lgEntrar(){const e=v('lg_e').trim(),s=v('lg_s');if(!e||!s){lgMsg('Informe e-mail e senha',1);return}
@@ -1663,20 +1664,19 @@ function vConta(){
   ${CL.sol.filter(s=>s.tecnico_id===me&&s.status!=='autorizado').map(s=>`<div class="mut sm" style="margin-top:8px">${esc((req[s.dupla_id]||['Dupla'])[0])}: ${({pendente:'aguardando autorização',recusado:'recusado',revogado:'acesso revogado'})[s.status]||s.status}</div>`).join('')}</div>`;
   h+=`<div class="card" style="margin-top:14px"><div class="mut sm">Privacidade: estatísticas só aparecem para os jogadores da dupla e para técnicos autorizados por eles. Resultados de torneios e anúncios de "procura dupla" são públicos para quem tem conta.</div></div>
   <button class="btn sec full" style="margin-top:10px" onclick="ask('Sair da conta neste aparelho?','sair()')">Sair da conta</button>
-  <div class="row" style="margin-top:10px"><a class="btn sec sm" style="flex:1;text-decoration:none" href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a><button class="btn sec sm" style="flex:1" onclick="excluirConta()">Excluir minha conta</button></div>`;
+  <button class="btn sec full" style="margin-top:10px" onclick="U.sub='legal';render()">Privacidade e excluir conta</button>`;
   return h}
 
-function excluirConta(){modal('Excluir minha conta',`<p>Ao excluir, sua conta e os dados guardados na nuvem (duplas, estatísticas e anúncios) são apagados e não dá para recuperar.</p><p class="mut">Para confirmar, envie o pedido do e-mail da sua conta para <b>suporte@areiascout.com.br</b>. Respondemos confirmando a exclusão.</p><a class="btn full" style="text-decoration:none" href="mailto:suporte@areiascout.com.br?subject=${encodeURIComponent('Excluir minha conta do Areia Scout')}&body=${encodeURIComponent('Quero excluir minha conta do Areia Scout e os dados guardados na nuvem.')}">Enviar pedido de exclusão</a><button class="btn sec full" style="margin-top:8px" onclick="closeM()">Cancelar</button>`)}
 async function loadRes(){
-  try{const r=await CL.sb.from('areia_torneios').select('id,nome,data,local,dados').order('data',{ascending:false}).limit(40);CL.res=r.data||[]}catch(e){CL.res=[]}
+  try{const r=await CL.sb.from('areia_torneios').select('id,nome,data,local,dados,criado_por').order('data',{ascending:false}).limit(40);CL.res=r.data||[]}catch(e){CL.res=[]}
   CL.resL=0;rerender()}
 function vRes(){
   const voltar=backBtn("U.sub=null;render()",'Mais');
   if(!cloudOn())return voltar+hero('Resultados','Campeonatos')+`<div class="card mut">Entre na sua conta para ver os resultados de campeonatos de outras duplas.</div>`;
   if(!CL.res&&!CL.resL){CL.resL=1;loadRes()}
-  const L=CL.res||[];
+  const L=(CL.res||[]).filter(t=>!blqs().includes(t.criado_por)&&!ocultos().includes('t:'+t.id));
   return voltar+hero('Resultados','Campeonatos publicados')+(L.length?L.map(t=>{const d=t.dados||{},nm=d.nomes||{},J=(d.jogos||[]).filter(j=>j.sa!=null&&j.sb!=null);
-    return`<details class="card"><summary><b>${esc(t.nome)}</b><div class="mut sm">${esc(t.data||'')}${t.local?' · '+esc(t.local):''} · ${J.length} jogos com resultado</div></summary>${J.map(j=>`<div class="row sp" style="margin-top:6px"><span class="${j.sa>j.sb?'up':''}">${esc(nm[j.a]||'?')}</span><b>${j.sa} × ${j.sb}</b><span class="${j.sb>j.sa?'up':''}">${esc(nm[j.b]||'?')}</span></div>`).join('')||'<div class="mut sm" style="margin-top:6px">Sem resultados ainda.</div>'}</details>`}).join(''):`<div class="card flat mut">${CL.res?'Nenhum campeonato publicado ainda.':'Carregando...'}</div>`)}
+    return`<details class="card"><summary><b>${esc(t.nome)}</b><div class="mut sm">${esc(t.data||'')}${t.local?' · '+esc(t.local):''} · ${J.length} jogos com resultado</div></summary>${J.map(j=>`<div class="row sp" style="margin-top:6px"><span class="${j.sa>j.sb?'up':''}">${esc(nm[j.a]||'?')}</span><b>${j.sa} × ${j.sb}</b><span class="${j.sb>j.sa?'up':''}">${esc(nm[j.b]||'?')}</span></div>`).join('')||'<div class="mut sm" style="margin-top:6px">Sem resultados ainda.</div>'}${modBtns('torneio',t.id,t.criado_por)}</details>`}).join(''):`<div class="card flat mut">${CL.res?'Nenhum campeonato publicado ainda.':'Carregando...'}</div>`)}
 
 async function loadAnu(){
   try{const r=await CL.sb.from('areia_anuncios').select('id,titulo,texto,cidade,autor,criado_por,criado').order('criado',{ascending:false}).limit(50);CL.anu=r.data||[]}catch(e){CL.anu=[]}
@@ -1685,12 +1685,42 @@ function vBusca(){
   const voltar=backBtn("U.sub=null;render()",'Mais');
   if(!cloudOn())return voltar+hero('Procuro dupla','Mural')+`<div class="card mut">Entre na sua conta para ver e publicar anúncios de quem procura dupla.</div>`;
   if(!CL.anu&&!CL.anuL){CL.anuL=1;loadAnu()}
-  const L=CL.anu||[];
-  return voltar+hero('Procuro dupla','Mural',`<button class="btn lt sm" onclick="novoAnuncio()">${ic('plus',16)}Anunciar</button>`)+(L.length?L.map(a=>`<div class="card"><div class="row sp"><b>${esc(a.titulo)}</b>${a.criado_por!==CL.user.id?`<a class="btn sec sm" style="text-decoration:none" href="mailto:suporte@areiascout.com.br?subject=${encodeURIComponent('Denúncia de anúncio no Areia Scout')}&body=${encodeURIComponent('Anúncio: '+a.titulo)}">Denunciar</a>`:''}${a.criado_por===CL.user.id?`<button class="btn sec sm" onclick="ask('Apagar este anúncio?','apagarAnuncio(\\'${a.id}\\')')">Apagar</button>`:''}</div><div class="mut sm">${esc(a.autor)}${a.cidade?' · '+esc(a.cidade):''}</div><div style="margin-top:6px">${esc(a.texto)}</div></div>`).join(''):`<div class="card flat mut">${CL.anu?'Nenhum anúncio ainda. Seja o primeiro.':'Carregando...'}</div>`)}
-function novoAnuncio(){modal('Procuro dupla',`<label style="margin-top:0">Título<input id="an_t" placeholder="Ex.: Jogador de direita procura dupla"></label><label>Cidade<input id="an_c"></label><label>Detalhes (nível, dias, contato)<textarea id="an_x" rows="4"></textarea></label><div class="mut sm">O texto fica visível para quem tem conta. Não coloque dados que você não queira divulgar.</div><button class="btn full" style="margin-top:10px" onclick="salvarAnuncio()">Publicar</button>`)}
+  const L=(CL.anu||[]).filter(a=>!blqs().includes(a.criado_por)&&!ocultos().includes('a:'+a.id));
+  return voltar+hero('Procuro dupla','Mural',`<button class="btn lt sm" onclick="novoAnuncio()">${ic('plus',16)}Anunciar</button>`)+(L.length?L.map(a=>`<div class="card"><div class="row sp"><b>${esc(a.titulo)}</b>${a.criado_por===CL.user.id?`<button class="btn sec sm" onclick="ask('Apagar este anúncio?','apagarAnuncio(\\'${a.id}\\')')">Apagar</button>`:''}</div><div class="mut sm">${esc(a.autor)}${a.cidade?' · '+esc(a.cidade):''}</div><div style="margin-top:6px">${esc(a.texto)}</div>${modBtns('anuncio',a.id,a.criado_por)}</div>`).join(''):`<div class="card flat mut">${CL.anu?'Nenhum anúncio ainda. Seja o primeiro.':'Carregando...'}</div>`)+`<p class="mut sm" style="text-align:center">O mural é visto por todos que têm conta no Areia Scout. <a href="termos.html#mural" target="_blank" rel="noopener">Regras do mural</a>${blqs().length?' · <a href="#" onclick="desbloquear();return false">Desbloquear todos</a>':''}</p>`}
+function novoAnuncio(){if(!muralOk()){regrasMural();return}modal('Procuro dupla',`<label style="margin-top:0">Título<input id="an_t" placeholder="Ex.: Jogador de direita procura dupla"></label><label>Cidade<input id="an_c"></label><label>Detalhes (nível, dias, contato)<textarea id="an_x" rows="4"></textarea></label><div class="mut sm">O texto fica visível para quem tem conta. Não coloque dados que você não queira divulgar.</div><button class="btn full" style="margin-top:10px" onclick="salvarAnuncio()">Publicar</button>`)}
 async function salvarAnuncio(){const t=v('an_t').trim();if(!t){toast('Informe o título');return}
   const r=await CL.sb.from('areia_anuncios').insert({titulo:t,cidade:v('an_c').trim(),texto:v('an_x').trim(),autor:CL.nome||''});if(r.error){toast(cErr(r.error));return}closeM();loadAnu()}
 async function apagarAnuncio(id){await CL.sb.from('areia_anuncios').delete().eq('id',id);loadAnu()}
+/* ---------- loja: privacidade, termos, excluir conta e moderação ---------- */
+const MAILC='contato@wprepresenta-apps.com.br';
+const lsJ=(k)=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}};
+const blqs=()=>lsJ('areia_blq'),ocultos=()=>lsJ('areia_oculto');
+const muralOk=()=>{try{return localStorage.getItem('areia_mural_ok')==='1'}catch(e){return false}};
+function modBtns(tipo,id,autor){if(!CL.user||!autor||autor===CL.user.id)return'';
+  return`<div class="row" style="margin-top:8px;gap:6px"><button class="btn sec sm" onclick="denunciar('${tipo}','${id}')">Denunciar</button><button class="btn sec sm" onclick="ask('Bloquear quem publicou? Você deixa de ver os anúncios e campeonatos dessa pessoa.','bloquear(\\'${autor}\\')')">Bloquear</button></div>`}
+function bloquear(u){const b=blqs();if(!b.includes(u))b.push(u);try{localStorage.setItem('areia_blq',JSON.stringify(b))}catch(e){}render();toast('Bloqueado')}
+function desbloquear(){try{localStorage.removeItem('areia_blq')}catch(e){}render();toast('Desbloqueados')}
+const MOTD=['Golpe ou cobrança suspeita','Ofensa ou discriminação','Conteúdo sexual ou envolvendo menor','Dados pessoais de outra pessoa','Propaganda ou fora do tema','Outro motivo'];
+function denunciar(tipo,id){modal('Denunciar',`<label style="margin-top:0">Motivo<select id="dn_m">${MOTD.map(m=>`<option>${m}</option>`).join('')}</select></label><div class="mut sm" style="margin-top:6px">Some para você agora. Com várias denúncias, sai do app para todos e é revisado.</div><div class="row" style="margin-top:10px"><button class="btn dng" style="flex:1" onclick="denunciarOk('${tipo}','${id}')">Denunciar</button><button class="btn sec" style="flex:1" onclick="closeM()">Cancelar</button></div>`)}
+async function denunciarOk(tipo,id){const motivo=v('dn_m');closeM();
+  const r=await CL.sb.from('areia_denuncias').insert({tipo,item_id:id,motivo});
+  if(r.error&&!/duplicate|unique/i.test(r.error.message||'')){toast('Não deu para enviar. Escreva para '+MAILC);return}
+  const o=ocultos();o.push((tipo==='torneio'?'t:':'a:')+id);try{localStorage.setItem('areia_oculto',JSON.stringify(o))}catch(e){}render();toast('Denúncia enviada. Obrigado.')}
+function regrasMural(){modal('Regras do mural',`<div class="mut sm" style="margin-top:-4px">O mural é visto por todos que têm conta no Areia Scout.</div><ul class="sm" style="padding-left:18px;margin:8px 0 12px"><li>Só anúncios de quem procura dupla, parceiro de treino ou técnico.</li><li>Nada de ofensas, discriminação, conteúdo sexual ou golpes.</li><li>Não publique dados de outras pessoas, principalmente de menores.</li><li>Anúncios denunciados saem do mural e podem levar à suspensão da conta.</li></ul>
+  <label style="display:flex;gap:10px;align-items:flex-start;margin:0 0 12px"><input type="checkbox" id="mur_ok" style="width:22px;height:22px;flex:none;margin-top:2px"><span>Li e aceito as regras do mural e os <a href="termos.html#mural" target="_blank" rel="noopener">termos de uso</a>.</span></label>
+  <div class="row"><button class="btn" style="flex:1" onclick="aceitarMural()">Continuar</button><button class="btn sec" style="flex:1" onclick="closeM()">Cancelar</button></div>`)}
+function aceitarMural(){const c=$('#mur_ok');if(!c||!c.checked){toast('Marque que aceita as regras para publicar');return}try{localStorage.setItem('areia_mural_ok','1')}catch(e){}closeM();novoAnuncio()}
+function vLegal(){
+  const voltar=backBtn("U.sub=null;render()",'Mais');
+  const L=[['privacidade.html','Política de privacidade','Quais dados o app usa e quem vê'],['termos.html','Termos de uso','Regras do app e do mural'],['excluir-conta.html','Como excluir a conta','Pelo app ou por e-mail']];
+  return voltar+hero('Privacidade e termos','Areia Scout')+L.map(l=>`<a class="card go" href="${l[0]}" target="_blank" rel="noopener" style="display:flex;color:inherit;text-decoration:none"><div class="grow"><h3>${l[1]}</h3><div class="mut sm">${l[2]}</div></div><span class="tag">abrir</span></a>`).join('')+
+  (cloudOn()?`<div class="card"><b>Excluir minha conta</b><div class="mut sm" style="margin-top:6px">Apaga da nuvem as duplas em que só você é jogador (com jogos, treinos e estatísticas), sua participação nas outras duplas, seus campeonatos publicados, seus anúncios, denúncias e autorizações. Não dá para desfazer.</div><button class="btn dng full" style="margin-top:10px" onclick="ask('Excluir sua conta e todos os seus dados do Areia Scout? Não dá para desfazer.','excluirConta()')">Excluir minha conta e meus dados</button></div>`
+  :`<div class="card"><div class="mut sm">Sem conta, seus dados ficam só neste aparelho. Para apagar, desinstale o app ou limpe os dados do site no navegador.</div></div>`)+
+  `<p class="mut sm" style="text-align:center">Areia Scout · WP Representações Comerciais LTDA<br><a href="mailto:${MAILC}">${MAILC}</a></p>`}
+async function excluirConta(){if(!CL.sb||!CL.user)return;const r=await CL.sb.rpc('areia_apagar_minha_conta');
+  if(r.error){toast('Não deu para excluir agora. Escreva para '+MAILC);return}
+  ['areia_blq','areia_oculto','areia_mural_ok','areia_req'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  CL.anu=null;CL.res=null;U.sub=null;await sair();toast('Sua conta e seus dados da nuvem foram excluídos')}
 /* ---------- início ---------- */
 setInterval(()=>{
   const els=document.querySelectorAll('[data-toend]');
