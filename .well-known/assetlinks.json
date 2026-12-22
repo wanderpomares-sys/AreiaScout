@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "br.com.areiascout.twa",
+    "sha256_cert_fingerprints": [
+      "5E:83:F8:70:53:82:13:23:CF:67:19:35:16:54:D5:21:57:F5:36:92:1F:65:C5:10:3E:25:E1:88:97:85:D0:53",
+      "B0:3E:F4:C7:38:46:45:DF:08:39:D7:18:12:BD:70:44:21:50:A9:BB:CF:03:7B:4C:C2:46:03:E9:00:E4:A3:8E"
+    ]
+  }
+}]
