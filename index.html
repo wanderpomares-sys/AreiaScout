@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Areia Scout – Scout de vôlei de areia</title>
 <meta name="description" content="Estatísticas de jogo e treino, placar na TV, torneios, eventos e caixa para a sua dupla de vôlei de areia. Instale grátis no celular.">
-<meta name="theme-color" content="#1F4BFF">
+<meta name="theme-color" content="#0B1B3A">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Areia Scout"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,7 +15,7 @@
 <meta property="og:title" content="Areia Scout – Scout de vôlei de areia">
 <meta property="og:description" content="Estatísticas de jogo e treino, placar na TV, torneios e eventos para a sua dupla. Instale grátis.">
 <meta property="og:url" content="https://areiascout.com.br/">
-<meta property="og:image" content="https://areiascout.com.br/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Jogador de vôlei de areia bloqueando na rede ao pôr do sol, com o nome Areia Scout">
+<meta property="og:image" content="https://areiascout.com.br/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Areia Scout, vôlei de areia: dupla jogando na rede ao pôr do sol, scout e placar da sua dupla">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Areia Scout – Scout de vôlei de areia"><meta name="twitter:description" content="Estatísticas de jogo e treino, placar na TV e torneios para a sua dupla."><meta name="twitter:image" content="https://areiascout.com.br/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -417,6 +417,80 @@ svg.court{max-width:540px}
 #toast{bottom:28px}
 }
 @media (min-width:1400px){.mg{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== v5: revisão 22/12 — compacto, presença, contraste ===== */
+.card.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.card.scroll table{min-width:560px}
+.card.scroll th:first-child,.card.scroll td:first-child{position:sticky;left:0;background:var(--card);z-index:1}
+.chip{min-height:40px}
+.btn.sm{min-height:40px;padding:8px 14px}
+nav button{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--ink) 72%,var(--mut))}
+nav .ib{padding:6px 18px}
+nav button.on .ib{transform:translateY(-4px) scale(1.06)}
+.hh{min-height:302px;padding-bottom:30px}
+.hh .gr,.hh h1,.hh .ar{text-shadow:0 2px 14px rgba(4,10,32,.65),0 1px 3px rgba(4,10,32,.8)}
+.hh .ar{opacity:.95;font-weight:600}
+.hh .pv{background:linear-gradient(90deg,rgba(11,20,48,.72) 0%,rgba(11,20,48,.34) 55%,rgba(11,20,48,.05) 82%),linear-gradient(180deg,rgba(11,20,48,.5),transparent 36%,transparent 58%,rgba(11,20,48,.62))}
+.inst{padding:11px 12px}
+.qa button{padding:14px 4px 12px}
+.hero{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:20px}
+.hero.mh{padding-bottom:18px}
+.mt{min-height:112px;padding:14px}
+h2{margin:18px 0 9px}
+/* scout ao vivo: fundamentos sem rolar no meio do jogo */
+.ar{padding:9px 10px 10px 16px;margin-bottom:10px}
+.ar .an{margin-bottom:7px}
+.ar .an span{font-size:16px}
+.ar .an span::before{width:30px;height:30px;border-radius:10px;font-size:15px}
+.rb button{min-height:54px;font-size:14.5px}
+.pl{padding:11px 8px}
+.mini{padding:6px 10px;margin:6px 0}
+.mini .mm b{font-size:38px}
+/* TV: fechar sem cobrir o relógio */
+#tv .tvx{top:12px;right:12px;opacity:.85;z-index:2}
+#tv .tvh{padding-right:110px}
+@media (max-height:780px){
+  .hh{min-height:262px}
+  .hh h1{font-size:38px}
+  .rb button{min-height:48px}
+  .ar .an span::before{width:26px;height:26px}
+  .mini .mm b{font-size:32px}
+}
+@media (min-width:900px){
+  .hh{min-height:340px}
+  .hh h1{font-size:58px}
+}
+
+/* scout ao vivo v5b: fundamento em linha, 5 sem rolar */
+.ar{display:grid;grid-template-columns:94px 1fr;align-items:center;gap:8px}
+.ar .an{margin:0}
+.ar .an span{font-size:15px;gap:7px}
+.ar .an span::before{width:27px;height:27px;border-radius:9px;font-size:14px}
+.rb button{min-height:52px;padding:6px 2px;font-size:13.5px}
+@media (max-height:780px){.rb button{min-height:46px}.ar{grid-template-columns:86px 1fr}}
+
+/* jogo ao vivo: sem barra inferior sobre os fundamentos */
+body.em-jogo nav{display:none}
+body.em-jogo #app{padding-bottom:20px}
+@media (max-height:780px){
+  .ar{padding:7px 8px 8px 13px;margin-bottom:8px}
+  .rb button{min-height:44px}
+  .pl{padding:9px 8px}
+  .mini .mm b{font-size:28px}
+}
+
+@media (max-height:780px){
+  body.em-jogo .chip{min-height:36px}
+  body.em-jogo .btn{min-height:42px}
+  .ar{margin-bottom:7px}
+  .rb button{min-height:42px}
+}
+
+@media (max-height:780px){body.em-jogo #app>.row:first-child{padding-top:6px!important}.mini{margin:4px 0}}
+
+.ar{grid-template-columns:106px 1fr}
+.ar .an span{font-size:14.5px}
+@media (max-width:380px){.ar{grid-template-columns:99px 1fr}.ar .an span{font-size:13.5px;gap:5px}.ar .an span::before{width:24px;height:24px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -496,7 +570,7 @@ function go(t){U.tab=t;U.sub=null;U.tview=null;U.eview=null;U.cview=null;render(
 function render(){
   const y=scrollY;
   const f={scout:vScout,torneios:vTorneios,eventos:vEventos,caixa:vCaixa,mais:vMais}[U.tab]||vScout;
-  $('#app').innerHTML=f();
+  $('#app').innerHTML=f();document.body.classList.toggle('em-jogo',!!U.live);
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===U.tab));
   try{const h=document.querySelector('#app .hero'),cs=getComputedStyle(h||document.querySelector('#nav button.on')||document.body),k=h?'--hc':'--c';
     document.body.style.setProperty('--tc',(cs.getPropertyValue(k)||'#6C98FF').trim());document.body.style.setProperty('--tc2',((h&&cs.getPropertyValue('--hc2'))||'#FFC21A').trim())}catch(e){}
@@ -544,25 +618,6 @@ function watchLogs(id){
     const s=getS(id);if(!s)return;let ch=false;
     rowsOf(sn).forEach(r=>{if(r.id===MY||!r.d||!r.d.json)return;try{if(mergeEv(s,JSON.parse(r.d.json)))ch=true}catch(e){}});
     if(ch){H['l'+id]=JSON.stringify(s.ev.filter(e=>e.u===MY));rerender()}})}
-async function initSync(){
-  try{
-    if(!window.claude||!claude.use)return;
-    const db=await claude.use('db');if(!db)return;
-    let id='local';try{const us=await claude.use('user');if(us&&us.id)id=await us.id()}catch(e){}
-    DB=db;MY=id;
-    S.sessions.forEach(s=>s.ev.forEach(e=>{if(!e.u||e.u==='local')e.u=MY}));
-    DB.doc('app/meta').onSnapshot(sn=>{const d=docOf(sn);
-      if(d&&d.json&&d.u>(S.metaU||0)&&d.json!==H.meta){try{Object.assign(S,JSON.parse(d.json));S.metaU=d.u;H.meta=d.json;norm();rerender()}catch(e){}}});
-    DB.collection('sessions').onSnapshot(sn=>{let ch=false;
-      rowsOf(sn).forEach(r=>{if(!r.d||!r.d.json)return;let h;try{h=JSON.parse(r.d.json)}catch(e){return}
-        let s=getS(h.id);
-        if(!s){s=Object.assign({},h,{ev:[]});S.sessions.push(s);ch=true}
-        else if((h.u||0)>(s.u||0)){const ev=s.ev;Object.assign(s,h,{ev});ch=true}
-        H['h'+s.id]=hh(s);
-        if(Date.now()-(s.ts||0)<30*864e5)watchLogs(s.id)});
-      if(ch){norm();rerender()}});
-    pushSoon();rerender();
-  }catch(e){DB=null}}
 /* ---------- modelo de estatísticas ---------- */
 const ACTS=[
  {k:'sq',n:'Saque',r:['Ace','Em jogo','Erro']},
@@ -816,8 +871,12 @@ function csv(list){
     rows.push([s.data,s.tipo,s.evt||'',dnS(s),s.adv||'',e.set,e.pl==='x'?'':pname(s,e.pl),e.pl==='x'?'':(isOpp(e)?'adversario':'nosso'),e.lad||'',a?a.n:(e.ac==='pt'?'Ponto nosso':'Ponto adversario'),a?a.r[RK.indexOf(e.r)]:'',e.det||'',e.rt!=null?e.rt:'',e.x!=null?e.x.toFixed(2):'',e.y!=null?e.y.toFixed(2):'',vtime(s,e)!=null?fmtT(vtime(s,e)):'',s.by||''])}));
   return rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')}
 async function saveFile(name,data,fallbackTxt){
-  try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:name,data});toast('Arquivo salvo')}
-  catch(e){toast('Download indisponível aqui: texto copiado');copy(fallbackTxt)}}
+  const blob=data instanceof Blob?data:new Blob([data],{type:'text/csv;charset=utf-8'});
+  try{const f=new File([blob],name,{type:blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});toast('Arquivo pronto');return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Arquivo salvo: '+name);return}catch(e){}
+  toast('Download indisponível aqui: texto copiado');copy(fallbackTxt)}
 function exportCsv(list){const t=csv(list);saveFile('areia-scout.csv',t,t)}
 function loadPdf(){return new Promise((res,rej)=>{if(window.jspdf)return res(window.jspdf.jsPDF);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=()=>res(window.jspdf.jsPDF);sc.onerror=rej;document.head.appendChild(sc)})}
 async function pdfReport(list){const txt=reportText(list);
@@ -956,7 +1015,7 @@ function drawTV(){
   const html=`${U.tvAuto?'':'<button class="btn sec sm tvx" onclick="closeTV()">Fechar</button>'}<div class="tvh"><span>${esc((live&&live.evt)||(T&&T.nome)||S.eq.arena||'AREIA SCOUT').toUpperCase()}</span><span>${clk}</span></div>${body}`;
   if(html!==tvLast){$('#tv').innerHTML=html;tvLast=html}}
 function hashTV(){if(location.hash==='#tv'){U.tvAuto=1;openTV()}else if(U.tvAuto){closeTV()}}
-function tvHelp(){modal('Placar na TV',`<p>Para mostrar o placar na TV, abra o mesmo link do app no navegador da TV (ou de um computador ligado nela) e acrescente <b>#tv</b> no final do endereço.</p><p class="mut">A tela mostra o jogo ao vivo com placar, saque, tempos e set point. Sem jogo ao vivo, alterna classificação, próximos jogos, resultados e apostas. Todos precisam entrar com a conta Claude e ter acesso à página.</p><div class="col"><button class="btn full" onclick="closeM();openTV()">Abrir a TV neste aparelho</button></div>`)}
+function tvHelp(){modal('Placar na TV',`<p>Para mostrar o placar na TV, abra o mesmo link do app no navegador da TV (ou de um computador ligado nela) e acrescente <b>#tv</b> no final do endereço.</p><p class="mut">A tela mostra o jogo ao vivo com placar, saque, tempos e set point. Sem jogo ao vivo, alterna classificação, próximos jogos, resultados e apostas. Na TV, entre com a mesma conta do celular para ver os seus dados.</p><div class="col"><button class="btn full" onclick="closeM();openTV()">Abrir a TV neste aparelho</button></div>`)}
 function tvBracket(T){
   let h='<div style="display:flex;gap:2vw;align-items:stretch;height:70vh">';
   for(let k=1;k<=T.rounds;k++){const L=T.jogos.filter(j=>j.fase==='m'+k&&!j.bye);
@@ -1320,7 +1379,7 @@ function vEq(){
   <div class="card"><label style="margin-top:0">Nome da arena ou do time<input id="e_r" value="${esc(S.eq.arena)}"></label><label>Técnico<input id="e_t" value="${esc(S.eq.tec)}"></label><label>Auxiliar ou estatístico<input id="e_a" value="${esc(S.eq.aux)}"></label><button class="btn full" onclick="S.eq.arena=v('e_r').trim();S.eq.tec=v('e_t').trim();S.eq.aux=v('e_a').trim();save();toast('Salvo')">Salvar</button></div>
   <div class="card"><b>Meu perfil</b><div class="mut sm" style="margin:4px 0 8px">${(ROLES[ROLE]||ROLES.dono).n}: ${(ROLES[ROLE]||ROLES.dono).d}</div><button class="btn sec full" onclick="perfilPicker()">Trocar perfil</button><div class="mut sm" style="margin-top:8px">O perfil muda o que aparece na tela deste aparelho. Não é uma senha.</div></div></div>
   <h2>Backup</h2><div class="card"><div class="mut sm">Cópia manual dos dados deste aparelho.</div><button class="btn full" style="margin:8px 0" onclick="copy(JSON.stringify(S))">Copiar backup</button><label>Restaurar (cole o backup)<textarea id="e_i" rows="3"></textarea></label><button class="btn sec full" onclick="restore()">Restaurar dados</button></div>
-  <h2>Testar</h2><div class="card"><button class="btn sec full" onclick="demo()">Carregar exemplo</button><button class="btn dng full" style="margin-top:8px" onclick="ask('Apagar TODOS os dados do app neste aparelho?','S=DEF();U.live=null;U.tview=null;U.eview=null;render()')">Apagar tudo</button></div>`}
+  <h2>Testar</h2><div class="card"><button class="btn sec full" onclick="ask('Carregar o exemplo? Ele substitui os dados atuais deste aparelho (duplas, jogos, torneios, eventos e caixa).','demo()')">Carregar exemplo</button><button class="btn dng full" style="margin-top:8px" onclick="ask('Apagar TODOS os dados do app neste aparelho?','S=DEF();U.live=null;U.tview=null;U.eview=null;render()')">Apagar tudo</button></div>`}
 function restore(){try{const o=JSON.parse(v('e_i'));if(!o||!Array.isArray(o.duplas))throw 0;S=Object.assign(DEF(),o);norm();U.live=null;render();toast('Dados restaurados')}catch(e){toast('Backup inválido')}}
 function demo(){
   const N=[['Ana','Bia'],['Carla','Duda'],['Eva','Fer'],['Gabi','Lu'],['Rafa','Téo'],['Léo','Caio']];
@@ -1370,7 +1429,7 @@ function instModal(){
     :isIOS()
     ?`<div class="stp"><i>1</i><div>No <b>Safari</b>, toque no botão <b>Compartilhar</b> (o quadrado com a seta para cima).</div></div><div class="stp"><i>2</i><div>Role e toque em <b>Adicionar à Tela de Início</b>.</div></div><div class="stp"><i>3</i><div>Toque em <b>Adicionar</b>. O ícone do Areia Scout aparece na sua tela.</div></div>`
     :`<div class="stp"><i>1</i><div>No <b>Chrome</b>, toque no menu <b>⋮</b> (três pontinhos, no canto de cima).</div></div><div class="stp"><i>2</i><div>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</div></div><div class="stp"><i>3</i><div>Confirme. O ícone do Areia Scout aparece na sua tela.</div></div>`;
-  modal('Instalar o Areia Scout',`<div class="row" style="gap:14px;align-items:center;margin-bottom:8px"><img src="icon-192.png" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(31,75,255,.25)" onerror="this.style.display='none'"><div class="mut">Fica na tela do celular como um app de verdade.</div></div>
+  modal('Instalar o Areia Scout',`<div class="row" style="gap:14px;align-items:center;margin-bottom:8px"><img src="icon.svg?v=3" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(31,75,255,.25)" onerror="this.style.display='none'"><div class="mut">Fica na tela do celular como um app de verdade.</div></div>
   <div class="card flat" style="margin:8px 0">• Abre em tela cheia, sem barra do navegador<br>• Funciona mesmo sem internet na quadra<br>• Atualiza sozinho quando há novidade</div>
   ${DIP?`<button class="btn full" onclick="instalar()">${ic('dl',18)} Instalar agora</button>`:passos}
   <button class="btn sec full" style="margin-top:8px" onclick="closeM()">Agora não</button>`)}
@@ -1381,9 +1440,9 @@ try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&!embuti
 const SUP='suporte@areiascout.com.br';
 const supCard=()=>`<div class="card" style="margin-top:14px"><h3>Precisa de ajuda?</h3><div class="mut sm" style="margin:4px 0 10px">Dúvida, problema ou sugestão? Escreva para o suporte.</div><a class="btn full" style="text-decoration:none;text-align:center" href="mailto:${SUP}?subject=Areia%20Scout%20-%20Suporte">${ic('chat',18)} ${SUP}</a></div>`;
 const MAN=[
-['#1F4BFF','users','Cadastrar as duplas','Primeiro passo de tudo',`<ol><li>Abra <b>Mais › Duplas</b>.</li><li>Digite o nome do jogador 1 e do jogador 2 e toque em adicionar.</li><li>O nome da dupla é opcional. Se ficar em branco, aparece “Ana / Bia”.</li></ol><div class="dica">As duplas cadastradas aparecem na hora de começar um jogo, montar um torneio ou usar o Rei da quadra.</div>`],
+['#1F4BFF','users','Cadastrar as duplas','Primeiro passo de tudo',`<ol><li>Abra <b>Mais › Duplas</b>.</li><li>Toque em <b>Nova</b>, digite o nome do jogador 1 e do jogador 2 e toque em <b>Salvar</b>.</li><li>O nome da dupla é opcional. Se ficar em branco, aparece “Ana / Bia”.</li></ol><div class="dica">As duplas cadastradas aparecem na hora de começar um jogo, montar um torneio ou usar o Rei da quadra.</div>`],
 ['#6C98FF','ball','Começar um jogo ou treino','Início › Novo jogo ou treino',`<ol><li>Toque em <b>Novo jogo ou treino</b> na tela inicial.</li><li>Escolha <b>Jogo</b> ou <b>Treino</b> e a sua dupla.</li><li>No jogo, informe os adversários, o formato (melhor de 3, set único até 21 ou até 15), quem saca primeiro e em que lado começa.</li><li>No treino, você pode definir uma meta, como 30 saques.</li><li>Se o jogo faz parte de um evento, escreva o nome dele para filtrar depois.</li></ol>`],
-['#F5B93A','timer','Registrar os lances (Scout)','O coração do app',`<ol><li>Na aba <b>Scout</b>, escolha o jogador que executou a ação.</li><li>Toque no resultado do fundamento: <b>Saque</b> (ace, em jogo, erro), <b>Recepção</b> (perfeita, boa, erro), <b>Ataque</b>, <b>Bloqueio</b> ou <b>Defesa</b>.</li><li>Errou o toque? Use <b>Desfazer</b>.</li><li>Marque os pontos do placar com <b>+1 nós</b> e <b>+1 adv.</b>.</li><li>Ao fim do set, toque em <b>Fechar set</b>. No último, <b>Salvar jogo</b>.</li></ol><div class="dica">Registre durante o jogo mesmo, no ritmo da quadra. Os detalhes extras abaixo são opcionais.</div>`],
+['#F5B93A','timer','Registrar os lances (Scout)','O coração do app',`<ol><li>Na tela do jogo ao vivo, escolha o jogador que executou a ação.</li><li>Toque no resultado do fundamento: <b>Saque</b> (ace, em jogo, erro), <b>Recepção</b> (perfeita, boa, erro), <b>Ataque</b>, <b>Bloqueio</b> ou <b>Defesa</b>.</li><li>Errou o toque? Use <b>Desfazer</b>.</li><li>Marque os pontos do placar com <b>+1 nós</b> e <b>+1 adv.</b>.</li><li>Ao fim do set, toque em <b>Fechar set</b>. No último, <b>Salvar jogo</b>.</li></ol><div class="dica">Registre durante o jogo mesmo, no ritmo da quadra. Os detalhes extras abaixo são opcionais.</div>`],
 ['#FF8E86','pin','Detalhes do lance: nota, tipo e local','Opcional, logo após cada lance',`<ol><li>O card <b>Último</b> mostra o lance que você acabou de registrar.</li><li><b>Nota de 0 a 3</b> para saque e passe: 0 erro, 1 só devolve, 2 boa, 3 perfeita. Isso gera a <b>nota média de passe</b>.</li><li>Escolha o <b>tipo</b> do lance (por exemplo, viagem ou cortada), quando houver opções.</li><li>Toque em <b>Marcar na quadra</b> e depois no ponto onde a bola caiu.</li></ol>`],
 ['#4FC79A','chart','Placar do jogo','Aba Placar, para a galera acompanhar',`<ol><li>Em jogo ao vivo, toque em <b>Placar</b> no topo.</li><li>Toque no lado que pontuou. O app controla set, saque, tempo e set point.</li><li>Volte para <b>Scout</b> quando quiser registrar os lances.</li></ol>`],
 ['#7C9BB8','tv','Placar na TV','Mostre o jogo numa tela grande',`<ol><li>Abra o link do app no navegador da TV, ou de um computador ligado nela.</li><li>Acrescente <b>#tv</b> no final do endereço.</li><li>Com jogo ao vivo, a TV mostra placar, saque e tempos. Sem jogo, alterna classificação, próximos jogos, resultados e apostas.</li></ol><div class="dica">A TV também precisa estar conectada à internet.</div>`],
@@ -1416,12 +1475,13 @@ const ROLES={
 function perfilPicker(){
   const el=document.getElementById('perfilov')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'perfilov'}));
   el.className='pov';
-  el.innerHTML=`<div class="pin"><img src="icon-192.png" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(31,75,255,.25)" onerror="this.style.display='none'"><h1>Como você vai usar o Areia Scout?</h1><p class="mut">Escolha o seu perfil. Você pode trocar quando quiser em Mais.</p>
+  el.innerHTML=`<div class="pin"><img src="icon.svg?v=3" alt="" width="64" height="64" style="border-radius:18px;box-shadow:0 8px 18px rgba(31,75,255,.25)" onerror="this.style.display='none'"><h1>Como você vai usar o Areia Scout?</h1><p class="mut">Escolha o seu perfil. Você pode trocar quando quiser em Mais.</p>
   ${Object.entries(ROLES).map(([k,r])=>`<button class="pc ${ROLE_SET&&ROLE===k?'on':''}" style="--c:${r.c}" onclick="escolherPerfil('${k}')"><span class="ci">${ic(r.i,26)}</span><span style="flex:1;min-width:0"><b>${r.n}</b><small>${r.d}</small><em>${r.v}</em></span></button>`).join('')}
   ${ROLE_SET?`<button class="btn sec full" style="margin-top:6px" onclick="document.getElementById('perfilov').remove()">Cancelar</button>`:''}</div>`}
 function escolherPerfil(k){
   const novo=!ROLE_SET;setRole(k);const el=document.getElementById('perfilov');if(el)el.remove();
   toast('Perfil: '+ROLES[k].n);
+  if(window._loginPendente){window._loginPendente=0;setTimeout(()=>{try{if(!cloudOn()&&!localStorage.getItem('areia_skip'))showLogin()}catch(e){}},350)}
   if(novo)setTimeout(()=>{try{if(standalone()||telaLarga()||embutido()||!/^https?:/.test(location.protocol)||localStorage.getItem('areia_inst'))return;localStorage.setItem('areia_inst','1');instModal()}catch(e){}},900)}
 if(!ROLE_SET){if(ROLE==='dono'&&false){}setTimeout(perfilPicker,50)}
 /* ===== nuvem: login, duplas, autorização do técnico e sincronização (Supabase) ===== */
@@ -1449,7 +1509,7 @@ async function cloudBoot(){
     fetch(SBU+'/auth/v1/settings',{headers:{apikey:SBK}}).then(r=>r.json()).then(j=>{CL.google=!!(j&&j.external&&j.external.google);if($('#login'))showLogin(true)}).catch(()=>{});
     const{data}=await CL.sb.auth.getSession();
     if(data&&data.session)await cloudStart(data.session.user);
-    else if(!localStorage.getItem('areia_skip'))showLogin();
+    else if(!localStorage.getItem('areia_skip')){if(ROLE_SET)showLogin();else window._loginPendente=1}
     return true;
   }catch(e){return false}
 }
@@ -1602,9 +1662,11 @@ function vConta(){
   h+=`<h2>Sou técnico</h2><div class="card"><div class="mut sm">Peça o código à dupla. Você só vê as estatísticas depois que os jogadores autorizarem. Autorizou uma vez, fica autorizado até revogarem.</div><div class="row" style="margin-top:8px"><input id="cx_t" placeholder="Código da dupla" style="flex:1;text-transform:uppercase"><button class="btn" onclick="pedirAcesso()">Pedir acesso</button></div>
   ${CL.sol.filter(s=>s.tecnico_id===me&&s.status!=='autorizado').map(s=>`<div class="mut sm" style="margin-top:8px">${esc((req[s.dupla_id]||['Dupla'])[0])}: ${({pendente:'aguardando autorização',recusado:'recusado',revogado:'acesso revogado'})[s.status]||s.status}</div>`).join('')}</div>`;
   h+=`<div class="card" style="margin-top:14px"><div class="mut sm">Privacidade: estatísticas só aparecem para os jogadores da dupla e para técnicos autorizados por eles. Resultados de torneios e anúncios de "procura dupla" são públicos para quem tem conta.</div></div>
-  <button class="btn sec full" style="margin-top:10px" onclick="ask('Sair da conta neste aparelho?','sair()')">Sair da conta</button>`;
+  <button class="btn sec full" style="margin-top:10px" onclick="ask('Sair da conta neste aparelho?','sair()')">Sair da conta</button>
+  <div class="row" style="margin-top:10px"><a class="btn sec sm" style="flex:1;text-decoration:none" href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a><button class="btn sec sm" style="flex:1" onclick="excluirConta()">Excluir minha conta</button></div>`;
   return h}
 
+function excluirConta(){modal('Excluir minha conta',`<p>Ao excluir, sua conta e os dados guardados na nuvem (duplas, estatísticas e anúncios) são apagados e não dá para recuperar.</p><p class="mut">Para confirmar, envie o pedido do e-mail da sua conta para <b>suporte@areiascout.com.br</b>. Respondemos confirmando a exclusão.</p><a class="btn full" style="text-decoration:none" href="mailto:suporte@areiascout.com.br?subject=${encodeURIComponent('Excluir minha conta do Areia Scout')}&body=${encodeURIComponent('Quero excluir minha conta do Areia Scout e os dados guardados na nuvem.')}">Enviar pedido de exclusão</a><button class="btn sec full" style="margin-top:8px" onclick="closeM()">Cancelar</button>`)}
 async function loadRes(){
   try{const r=await CL.sb.from('areia_torneios').select('id,nome,data,local,dados').order('data',{ascending:false}).limit(40);CL.res=r.data||[]}catch(e){CL.res=[]}
   CL.resL=0;rerender()}
@@ -1624,7 +1686,7 @@ function vBusca(){
   if(!cloudOn())return voltar+hero('Procuro dupla','Mural')+`<div class="card mut">Entre na sua conta para ver e publicar anúncios de quem procura dupla.</div>`;
   if(!CL.anu&&!CL.anuL){CL.anuL=1;loadAnu()}
   const L=CL.anu||[];
-  return voltar+hero('Procuro dupla','Mural',`<button class="btn lt sm" onclick="novoAnuncio()">${ic('plus',16)}Anunciar</button>`)+(L.length?L.map(a=>`<div class="card"><div class="row sp"><b>${esc(a.titulo)}</b>${a.criado_por===CL.user.id?`<button class="btn sec sm" onclick="ask('Apagar este anúncio?','apagarAnuncio(\\'${a.id}\\')')">Apagar</button>`:''}</div><div class="mut sm">${esc(a.autor)}${a.cidade?' · '+esc(a.cidade):''}</div><div style="margin-top:6px">${esc(a.texto)}</div></div>`).join(''):`<div class="card flat mut">${CL.anu?'Nenhum anúncio ainda. Seja o primeiro.':'Carregando...'}</div>`)}
+  return voltar+hero('Procuro dupla','Mural',`<button class="btn lt sm" onclick="novoAnuncio()">${ic('plus',16)}Anunciar</button>`)+(L.length?L.map(a=>`<div class="card"><div class="row sp"><b>${esc(a.titulo)}</b>${a.criado_por!==CL.user.id?`<a class="btn sec sm" style="text-decoration:none" href="mailto:suporte@areiascout.com.br?subject=${encodeURIComponent('Denúncia de anúncio no Areia Scout')}&body=${encodeURIComponent('Anúncio: '+a.titulo)}">Denunciar</a>`:''}${a.criado_por===CL.user.id?`<button class="btn sec sm" onclick="ask('Apagar este anúncio?','apagarAnuncio(\\'${a.id}\\')')">Apagar</button>`:''}</div><div class="mut sm">${esc(a.autor)}${a.cidade?' · '+esc(a.cidade):''}</div><div style="margin-top:6px">${esc(a.texto)}</div></div>`).join(''):`<div class="card flat mut">${CL.anu?'Nenhum anúncio ainda. Seja o primeiro.':'Carregando...'}</div>`)}
 function novoAnuncio(){modal('Procuro dupla',`<label style="margin-top:0">Título<input id="an_t" placeholder="Ex.: Jogador de direita procura dupla"></label><label>Cidade<input id="an_c"></label><label>Detalhes (nível, dias, contato)<textarea id="an_x" rows="4"></textarea></label><div class="mut sm">O texto fica visível para quem tem conta. Não coloque dados que você não queira divulgar.</div><button class="btn full" style="margin-top:10px" onclick="salvarAnuncio()">Publicar</button>`)}
 async function salvarAnuncio(){const t=v('an_t').trim();if(!t){toast('Informe o título');return}
   const r=await CL.sb.from('areia_anuncios').insert({titulo:t,cidade:v('an_c').trim(),texto:v('an_x').trim(),autor:CL.nome||''});if(r.error){toast(cErr(r.error));return}closeM();loadAnu()}
@@ -1635,7 +1697,7 @@ setInterval(()=>{
   els.forEach(el=>{const r=Math.ceil((+el.dataset.toend-Date.now())/1000);el.textContent=Math.max(0,r);if(r<=0&&!el.dataset.done){el.dataset.done=1;rerender()}});
 },1000);
 window.addEventListener('hashchange',hashTV);
-buildNav();render();hashTV();cloudBoot().then(ok=>{if(!ok)initSync()});
+buildNav();render();hashTV();cloudBoot();
 </script>
 </body>
 </html>
